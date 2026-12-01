@@ -333,7 +333,9 @@
   // Scale live site previews to fit their frames.
   function fit() {
     document.querySelectorAll('[data-w]').forEach(function (box) {
-      var w = +box.dataset.w, f = box.querySelector('iframe'), s = box.clientWidth / w;
+      var w = +box.dataset.w, f = box.querySelector('iframe');
+      if (box.clientWidth > w) w = 1280; // a phone preview in a wide frame shows the desktop layout instead
+      var s = box.clientWidth / w;
       if (!s) return;
       f.style.width = w + 'px'; f.style.height = Math.ceil(box.clientHeight / s) + 'px'; f.style.transform = 'scale(' + s + ')';
     });
