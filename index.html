@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteSetu | Websites for local businesses in India</title>
+<meta name="description" content="SiteSetu builds fast, mobile-first websites for restaurants, salons, clinics, gyms and local shops across India. Free sample first, from ₹4,999, live in 3 to 4 days.">
+<meta property="og:title" content="SiteSetu | Websites for local businesses">
+<meta property="og:description" content="See a free sample of your website before you pay anything. From ₹4,999, live in 3 to 4 days.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e8590c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23e8590c'/><path d='M14 40c8-14 28-14 36 0' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M20 40v8M44 40v8M32 30v18' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+  :root {
+    --bg:#fafaf9; --surface:#f2f1ef; --card:#ffffff; --ink:#1c1917; --muted:#57534e; --line:#e7e5e4;
+    --accent:#e8590c; --accent-ink:#ffffff; --accent-soft:#fff1e8;
+    --display:'Bricolage Grotesque', system-ui, sans-serif;
+    --r:20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141210; --surface:#1d1a17; --card:#221f1b; --ink:#f5f3f0; --muted:#b5ada4; --line:#302b26; --accent:#f76707; --accent-soft:#2b1c12; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans', system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { width:min(1200px, 100% - 32px); margin-inline:auto; }
+  h1, h2, h3 { font-family:var(--display); letter-spacing:-.025em; line-height:1.05; }
+  h2 { font-size:clamp(2rem, 4.4vw, 3.4rem); font-weight:800; max-width:18ch; }
+  .sub { color:var(--muted); font-size:1.08rem; max-width:56ch; margin-top:16px; }
+
+  .btn { display:inline-flex; align-items:center; gap:9px; padding:14px 24px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; white-space:nowrap; border:1px solid transparent; cursor:pointer; font:inherit; font-weight:600; transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 12px 30px color-mix(in srgb, var(--accent) 32%, transparent); }
+  .btn:active { transform:scale(.98); }
+  .btn.ghost { background:transparent; color:var(--ink); border-color:var(--line); }
+  .btn.ghost:hover { box-shadow:none; border-color:var(--ink); }
+
+  header { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  nav { height:70px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .logo { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:1.35rem; text-decoration:none; letter-spacing:-.03em; }
+  .logo-mark { width:34px; height:34px; border-radius:10px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:1.15rem; }
+  .nav-links { display:flex; gap:30px; font-size:.95rem; }
+  .nav-links a { text-decoration:none; color:var(--muted); transition:color .2s; }
+  .nav-links a:hover { color:var(--ink); }
+
+  .hero { display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center; padding:64px 0 80px; min-height:min(780px, calc(100dvh - 70px)); }
+  .hero h1 { font-size:clamp(2.6rem, 5.4vw, 4.7rem); font-weight:800; max-width:12ch; }
+  .hero h1 em { font-style:normal; color:var(--accent); }
+  .hero .sub { font-size:1.18rem; margin:22px 0 34px; max-width:42ch; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; }
+  .stage { position:relative; aspect-ratio:1.18; }
+  .device { position:absolute; overflow:hidden; background:var(--card); border:1px solid var(--line); box-shadow:0 30px 80px -20px rgba(28,25,23,.28); }
+  .device iframe { border:0; transform-origin:0 0; pointer-events:none; position:absolute; top:0; left:0; }
+  .laptop { left:0; top:6%; width:88%; aspect-ratio:16/10; border-radius:14px; }
+  .laptop::before { content:''; position:absolute; inset:0 0 auto 0; height:26px; background:var(--surface); border-bottom:1px solid var(--line); z-index:1; }
+  .laptop .screen { position:absolute; inset:26px 0 0 0; overflow:hidden; }
+  .phone { right:0; bottom:0; width:31%; aspect-ratio:9/19; border-radius:30px; border:6px solid var(--ink); }
+  .phone .screen { position:absolute; inset:0; overflow:hidden; }
+
+  .strip { border-block:1px solid var(--line); padding:26px 0; }
+  .strip .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px 40px; }
+  .strip div { display:flex; align-items:center; gap:10px; font-weight:500; }
+  .strip i { font-size:1.4rem; color:var(--accent); }
+
+  section { padding:clamp(72px, 10vw, 128px) 0; }
+
+  .bento { display:grid; grid-template-columns:repeat(6, 1fr); gap:18px; margin-top:52px; }
+  .tile { position:relative; display:block; text-decoration:none; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); background:var(--card); transition:transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
+  .tile:hover { transform:translateY(-4px); box-shadow:0 24px 60px -24px rgba(28,25,23,.35); }
+  .tile .screen { position:relative; overflow:hidden; aspect-ratio:16/10; background:var(--surface); }
+  .tile iframe { border:0; transform-origin:0 0; pointer-events:none; position:absolute; top:0; left:0; }
+  .tile .meta { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px; }
+  .tile .meta b { font-family:var(--display); font-size:1.2rem; letter-spacing:-.02em; }
+  .tile .meta span { color:var(--muted); font-size:.92rem; display:block; }
+  .tile .meta i { font-size:1.3rem; transition:transform .3s; }
+  .tile:hover .meta i { transform:translate(3px, -3px); }
+  .t1 { grid-column:span 4; } .t2 { grid-column:span 2; } .t3 { grid-column:span 3; } .t4 { grid-column:span 3; }
+  .t2 { display:flex; flex-direction:column; }
+  .t2 .screen { aspect-ratio:auto; flex:1; min-height:260px; }
+  .note { color:var(--muted); font-size:.9rem; margin-top:18px; }
+
+  .get { background:var(--surface); }
+  .get-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
+  .feature-list { display:grid; grid-template-columns:1fr 1fr; gap:34px 32px; }
+  .feature i { font-size:1.6rem; color:var(--accent); }
+  .feature h3 { font-size:1.18rem; margin:10px 0 6px; letter-spacing:-.01em; }
+  .feature p { color:var(--muted); font-size:.98rem; }
+
+  .plans { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:18px; margin-top:52px; align-items:stretch; }
+  .plan { border:1px solid var(--line); border-radius:var(--r); padding:32px; background:var(--card); display:flex; flex-direction:column; }
+  .plan.star { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .plan.star .muted, .plan.star li { color:color-mix(in srgb, var(--bg) 78%, var(--ink)); }
+  .plan h3 { font-size:1.25rem; }
+  .plan .price { font-family:var(--display); font-size:2.8rem; font-weight:800; letter-spacing:-.03em; margin:14px 0 4px; }
+  .plan .muted { color:var(--muted); font-size:.95rem; }
+  .plan ul { list-style:none; padding:0; display:grid; gap:12px; margin:26px 0 30px; flex:1; align-content:start; }
+  .plan li { display:flex; gap:10px; color:var(--muted); }
+  .plan li i { color:var(--accent); font-size:1.15rem; margin-top:3px; }
+  .plan .btn { justify-content:center; }
+  .plan.star .btn.ghost { color:var(--bg); border-color:color-mix(in srgb, var(--bg) 30%, transparent); }
+  .badge { align-self:flex-start; background:var(--accent); color:#fff; font-size:.8rem; font-weight:600; padding:4px 12px; border-radius:999px; margin-bottom:14px; }
+  .care { margin-top:22px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; color:var(--muted); }
+  .care i { color:var(--accent); font-size:1.3rem; }
+  .care b { color:var(--ink); }
+
+  .steps { display:grid; grid-template-columns:repeat(4, 1fr); margin-top:56px; }
+  .step { position:relative; padding:0 28px 0 0; }
+  .step .dot { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); font-size:1.4rem; position:relative; z-index:1; }
+  .step:not(:last-child)::after { content:''; position:absolute; top:26px; left:52px; right:0; height:2px; background:var(--line); }
+  .step h3 { font-size:1.25rem; margin:20px 0 6px; }
+  .step p { color:var(--muted); font-size:.98rem; max-width:28ch; }
+
+  .faq-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; }
+  details { border-bottom:1px solid var(--line); padding:22px 0; }
+  details:first-child { border-top:1px solid var(--line); }
+  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font-weight:600; font-size:1.1rem; }
+  summary::-webkit-details-marker { display:none; }
+  summary i { color:var(--accent); transition:transform .3s; }
+  details[open] summary i { transform:rotate(45deg); }
+  details p { color:var(--muted); margin-top:10px; max-width:62ch; }
+
+  .contact { background:var(--ink); color:var(--bg); border-radius:32px; padding:clamp(32px, 6vw, 72px); display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .contact h2 { color:var(--bg); }
+  .contact .sub { color:color-mix(in srgb, var(--bg) 72%, var(--ink)); }
+  .contact a.mail { color:var(--bg); font-weight:600; overflow-wrap:anywhere; }
+  form { display:grid; gap:16px; }
+  .field { display:grid; gap:6px; }
+  .field label { font-size:.9rem; font-weight:500; color:color-mix(in srgb, var(--bg) 85%, var(--ink)); }
+  .field input, .field select, .field textarea { font:inherit; padding:13px 15px; border-radius:12px; border:1px solid color-mix(in srgb, var(--bg) 22%, var(--ink)); background:color-mix(in srgb, var(--bg) 8%, var(--ink)); color:var(--bg); width:100%; }
+  .field input::placeholder, .field textarea::placeholder { color:color-mix(in srgb, var(--bg) 55%, var(--ink)); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .err { color:#fca5a5; font-size:.88rem; min-height:1.2em; }
+
+  footer { padding:44px 0 56px; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; color:var(--muted); font-size:.93rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); transition-delay:var(--d, 0s); }
+    .reveal.in { opacity:1; transform:none; }
+    .phone { animation:float 7s ease-in-out infinite; }
+    @keyframes float { 50% { transform:translateY(-10px); } }
+  }
+  @media (max-width:960px) {
+    .hero, .get-grid, .faq-grid, .contact { grid-template-columns:1fr; }
+    .hero { min-height:0; padding:44px 0 64px; }
+    .nav-links { display:none; }
+    .plans { grid-template-columns:1fr; }
+    .steps { grid-template-columns:1fr 1fr; gap:40px 0; }
+    .step:nth-child(2)::after { display:none; }
+    .bento { grid-template-columns:1fr; }
+    .t1, .t2, .t3, .t4 { grid-column:auto; }
+    .t2 .screen { aspect-ratio:16/10; flex:none; min-height:0; }
+  }
+  @media (max-width:600px) {
+    .feature-list, .row2 { grid-template-columns:1fr; }
+    .steps { grid-template-columns:1fr; }
+    .step::after { display:none; }
+    nav .btn { padding:10px 16px; font-size:.9rem; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#"><span class="logo-mark"><i class="ph-fill ph-bridge" aria-hidden="true"></i></span>SiteSetu</a>
+  <div class="nav-links"><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
+  <a class="btn" href="#contact">Get a free sample</a>
+</nav></div></header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1 class="reveal">Websites that bring customers <em>to your door</em></h1>
+      <p class="sub reveal" style="--d:.08s">Fast, mobile-first sites for local businesses in India. See a free sample before you pay anything.</p>
+      <div class="actions reveal" style="--d:.16s">
+        <a class="btn" href="#contact">Get a free sample <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn ghost" href="#work">See the work</a>
+      </div>
+    </div>
+    <div class="stage reveal" style="--d:.2s" aria-hidden="true">
+      <div class="device laptop"><div class="screen" data-w="1280"><iframe src="work/masala-lane/" title="Masala Lane Kitchen sample" tabindex="-1"></iframe></div></div>
+      <div class="device phone"><div class="screen" data-w="390"><iframe src="work/studio-aura/" title="Studio Aura sample" tabindex="-1"></iframe></div></div>
+    </div>
+  </div>
+
+  <div class="strip"><div class="wrap">
+    <div><i class="ph ph-device-mobile" aria-hidden="true"></i>Built for phones first</div>
+    <div><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp and call buttons</div>
+    <div><i class="ph ph-map-pin" aria-hidden="true"></i>Google Maps ready</div>
+    <div><i class="ph ph-lightning" aria-hidden="true"></i>Live in 3 to 4 days</div>
+  </div></div>
+
+  <section id="work"><div class="wrap">
+    <h2 class="reveal">Sample websites, ready to click through</h2>
+    <p class="sub reveal">Each one is a real, working site. Your sample will use your name, services and location.</p>
+    <div class="bento">
+      <a class="tile t1 reveal" href="work/masala-lane/" target="_blank" rel="noopener">
+        <div class="screen" data-w="1280"><iframe src="work/masala-lane/" title="Masala Lane Kitchen" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="meta"><div><b>Masala Lane Kitchen</b><span>Restaurant, Indore</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+      </a>
+      <a class="tile t2 reveal" style="--d:.08s" href="work/studio-aura/" target="_blank" rel="noopener">
+        <div class="screen" data-w="390"><iframe src="work/studio-aura/" title="Studio Aura" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="meta"><div><b>Studio Aura</b><span>Salon, Jaipur</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+      </a>
+      <a class="tile t3 reveal" href="work/smile-dental/" target="_blank" rel="noopener">
+        <div class="screen" data-w="1280"><iframe src="work/smile-dental/" title="Smile Dental Studio" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="meta"><div><b>Smile Dental Studio</b><span>Dental clinic, Pune</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+      </a>
+      <a class="tile t4 reveal" style="--d:.08s" href="work/ironpeak/" target="_blank" rel="noopener">
+        <div class="screen" data-w="1280"><iframe src="work/ironpeak/" title="IronPeak Fitness" tabindex="-1" loading="lazy"></iframe></div>
+        <div class="meta"><div><b>IronPeak Fitness</b><span>Gym, Lucknow</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
+      </a>
+    </div>
+    <p class="note">These businesses are fictional samples that show the style and quality you get.</p>
+  </div></section>
+
+  <section class="get"><div class="wrap get-grid">
+    <div>
+      <h2 class="reveal">Everything a local business needs online</h2>
+      <p class="sub reveal">No templates to fill in yourself. Tell us about your business and we handle the rest.</p>
+    </div>
+    <div class="feature-list">
+      <div class="feature reveal"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><h3>WhatsApp enquiries</h3><p>One tap from the site to a chat with you, so customers do not drift away.</p></div>
+      <div class="feature reveal" style="--d:.06s"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><h3>Found on Google</h3><p>Clean structure, local business data and fast loading help you show up in search.</p></div>
+      <div class="feature reveal"><i class="ph ph-images" aria-hidden="true"></i><h3>Your photos and menu</h3><p>Services, prices, gallery and opening hours, written clearly for your customers.</p></div>
+      <div class="feature reveal" style="--d:.06s"><i class="ph ph-key" aria-hidden="true"></i><h3>You own it</h3><p>The site and files are yours. No lock-in and no monthly builder fees.</p></div>
+    </div>
+  </div></section>
+
+  <section id="pricing"><div class="wrap">
+    <h2 class="reveal">Simple, one-time pricing</h2>
+    <p class="sub reveal">Pay 50% to start, the rest when you are happy. Final quote depends on what your business needs.</p>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Starter</h3>
+        <div class="price">₹4,999</div><div class="muted">One-page site</div>
+        <ul>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Mobile-ready single page</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>WhatsApp and call buttons</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Google Maps location</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>1 round of changes</li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-plan="Starter">Choose Starter</a>
+      </div>
+      <div class="plan star reveal" style="--d:.06s">
+        <span class="badge">Most chosen</span>
+        <h3>Standard</h3>
+        <div class="price">₹8,999</div><div class="muted">Full business website</div>
+        <ul>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Up to 5 sections or pages</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Your photos, services and prices</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>FAQ, hours and map</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Domain and hosting setup</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>3 rounds of changes</li>
+        </ul>
+        <a class="btn" href="#contact" data-plan="Standard">Choose Standard</a>
+      </div>
+      <div class="plan reveal" style="--d:.12s">
+        <h3>Premium</h3>
+        <div class="price">₹16,999</div><div class="muted">Multi-page with extras</div>
+        <ul>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Multiple pages and gallery</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Booking or enquiry form</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>Basic SEO and Google Business help</li>
+          <li><i class="ph ph-check" aria-hidden="true"></i>30 days of support</li>
+        </ul>
+        <a class="btn ghost" href="#contact" data-plan="Premium">Choose Premium</a>
+      </div>
+    </div>
+    <p class="care reveal"><i class="ph ph-shield-check" aria-hidden="true"></i><span><b>Optional care plan, ₹499/month:</b> hosting, small updates and backups handled for you.</span></p>
+  </div></section>
+
+  <section id="process" style="padding-top:0"><div class="wrap">
+    <h2 class="reveal">From first message to live site</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="dot"><i class="ph ph-envelope-simple" aria-hidden="true"></i></div><h3>Tell us</h3><p>Share your business name, services and location by email.</p></div>
+      <div class="step reveal" style="--d:.06s"><div class="dot"><i class="ph ph-eye" aria-hidden="true"></i></div><h3>See a free sample</h3><p>Within 24 hours you get a working sample of your site.</p></div>
+      <div class="step reveal" style="--d:.12s"><div class="dot"><i class="ph ph-handshake" aria-hidden="true"></i></div><h3>Approve and start</h3><p>Pick a plan, pay 50%, and send your photos and details.</p></div>
+      <div class="step reveal" style="--d:.18s"><div class="dot"><i class="ph ph-rocket-launch" aria-hidden="true"></i></div><h3>Go live</h3><p>Your site is online in 3 to 4 days, on your own domain.</p></div>
+    </div>
+  </div></section>
+
+  <section id="faq" style="padding-top:0"><div class="wrap faq-grid">
+    <h2 class="reveal">Common questions</h2>
+    <div class="reveal">
+      <details><summary>Is the sample really free?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. You only pay if you like the sample and want it live. No obligation.</p></details>
+      <details><summary>Do I need my own domain?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>It is recommended. We help you buy one (a .in domain is usually under ₹1,000 a year) and set it up for you.</p></details>
+      <details><summary>How do I pay?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>UPI or bank transfer. 50% to start the work, 50% when you approve the final site.</p></details>
+      <details><summary>Can I change things later?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Small edits are free for 14 days after launch. After that, the care plan covers updates, or we quote per change.</p></details>
+      <details><summary>Do you work outside my city?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Everything happens over email and calls, so we work with businesses across India and abroad.</p></details>
+    </div>
+  </div></section>
+
+  <section id="contact" style="padding-top:0"><div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Get a free sample of your website</h2>
+        <p class="sub">Fill this in and your email app opens with the details ready to send. Or write directly to <a class="mail" href="mailto:abhaychaudharyvit@gmail.com">abhaychaudharyvit@gmail.com</a>.</p>
+        <p class="sub" style="margin-top:28px">Abhay Chaudhary, SiteSetu</p>
+      </div>
+      <form id="sampleForm" novalidate>
+        <div class="row2">
+          <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" required></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-type">Type of business</label>
+            <select id="f-type" name="type"><option>Restaurant or cafe</option><option>Salon or spa</option><option>Clinic</option><option>Gym or fitness</option><option>Shop or retail</option><option>Coaching or school</option><option>Services (repair, cleaning, etc.)</option><option>Other</option></select></div>
+          <div class="field"><label for="f-city">City</label><input id="f-city" name="city" autocomplete="address-level2" required></div>
+        </div>
+        <div class="field"><label for="f-plan">Plan you are interested in</label>
+          <select id="f-plan" name="plan"><option>Not sure yet</option><option>Starter</option><option>Standard</option><option>Premium</option></select></div>
+        <div class="field"><label for="f-msg">Anything else (optional)</label><textarea id="f-msg" name="message" rows="3" placeholder="Services, Google Maps link, sites you like"></textarea></div>
+        <div class="err" id="f-err" role="alert"></div>
+        <button class="btn" type="submit" style="justify-self:start">Get a free sample <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+      </form>
+    </div>
+  </div></section>
+</main>
+
+<div class="wrap"><footer>
+  <span>© <span id="yr">2026</span> SiteSetu. Websites for local businesses.</span>
+  <a href="mailto:abhaychaudharyvit@gmail.com">abhaychaudharyvit@gmail.com</a>
+</footer></div>
+
+<script>
+  var EMAIL = 'abhaychaudharyvit@gmail.com';
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scale live site previews to fit their frames.
+  function fit() {
+    document.querySelectorAll('[data-w]').forEach(function (box) {
+      var w = +box.dataset.w, f = box.querySelector('iframe'), s = box.clientWidth / w;
+      if (!s) return;
+      f.style.width = w + 'px'; f.style.height = Math.ceil(box.clientHeight / s) + 'px'; f.style.transform = 'scale(' + s + ')';
+    });
+  }
+  fit();
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); document.querySelectorAll('[data-w]').forEach(function (b) { ro.observe(b); }); }
+
+  // Reveal on scroll.
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    els.forEach(function (e) { io.observe(e); });
+  } else els.forEach(function (e) { e.classList.add('in'); });
+
+  // Plan buttons preselect the plan.
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function () { document.getElementById('f-plan').value = a.dataset.plan; });
+  });
+
+  // Form opens a ready-to-send email.
+  document.getElementById('sampleForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = e.target, err = document.getElementById('f-err');
+    var missing = ['name', 'business', 'city'].filter(function (k) { return !f[k].value.trim(); });
+    if (missing.length) { err.textContent = 'Please fill in your name, business name and city.'; f[missing[0]].focus(); return; }
+    err.textContent = '';
+    var body = 'Hi Abhay,\n\nI would like a free sample website.\n\n' +
+      'Name: ' + f.name.value.trim() + '\nBusiness: ' + f.business.value.trim() + '\nType: ' + f.type.value +
+      '\nCity: ' + f.city.value.trim() + '\nPlan: ' + f.plan.value + (f.message.value.trim() ? '\n\nDetails: ' + f.message.value.trim() : '') + '\n';
+    location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Free sample website: ' + f.business.value.trim()) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
