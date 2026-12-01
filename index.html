@@ -8,167 +8,225 @@
 <meta property="og:title" content="SiteSetu | Websites for local businesses">
 <meta property="og:description" content="See a free sample of your website before you pay anything. From ₹4,999, live in 3 to 4 days.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#e8590c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23e8590c'/><path d='M14 40c8-14 28-14 36 0' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M20 40v8M44 40v8M32 30v18' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23f76707'/><path d='M14 40c8-14 28-14 36 0' stroke='white' stroke-width='6' fill='none' stroke-linecap='round'/><path d='M20 40v8M44 40v8M32 30v18' stroke='white' stroke-width='5' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
 <style>
+  /*
+    Visual language: a web approximation of Apple's "Liquid Glass" (Apple ships it for its own platforms only;
+    there is no official web CSS). Built from backdrop-filter, layered borders, specular highlights and a
+    pointer-tracked sheen. Falls back to solid panels under prefers-reduced-transparency.
+  */
   :root {
-    --bg:#fafaf9; --surface:#f2f1ef; --card:#ffffff; --ink:#1c1917; --muted:#57534e; --line:#e7e5e4;
-    --accent:#e8590c; --accent-ink:#ffffff; --accent-soft:#fff1e8;
+    --base:#120d0b; --ink:#f7f3ef; --muted:#c9beb4; --accent:#f76707; --accent-2:#ff922b;
+    --glass:rgba(255,255,255,.075); --glass-hi:rgba(255,255,255,.16); --edge:rgba(255,255,255,.18); --edge-lo:rgba(255,255,255,.05);
+    --shadow:0 24px 70px -20px rgba(0,0,0,.55);
+    --blob-a:#f76707; --blob-b:#c2255c; --blob-c:#f59f00; --blob-d:#5f3dc4;
     --display:'Bricolage Grotesque', system-ui, sans-serif;
-    --r:20px;
+    --r:26px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#141210; --surface:#1d1a17; --card:#221f1b; --ink:#f5f3f0; --muted:#b5ada4; --line:#302b26; --accent:#f76707; --accent-soft:#2b1c12; }
+  @media (prefers-color-scheme: light) {
+    :root { --base:#f3eee9; --ink:#1c1714; --muted:#5b524b; --glass:rgba(255,255,255,.42); --glass-hi:rgba(255,255,255,.75); --edge:rgba(255,255,255,.85); --edge-lo:rgba(255,255,255,.3);
+      --shadow:0 24px 60px -24px rgba(120,60,20,.28); --blob-a:#ff8a3d; --blob-b:#f06595; --blob-c:#ffd43b; --blob-d:#9775fa; }
   }
   * { box-sizing:border-box; margin:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:'DM Sans', system-ui, sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+  html { scroll-behavior:smooth; scroll-padding-top:96px; }
+  body { font-family:'DM Sans', system-ui, sans-serif; background:var(--base); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
   a { color:inherit; }
+  h1, h2, h3 { font-family:var(--display); letter-spacing:-.03em; line-height:1.04; }
+  h2 { font-size:clamp(2.1rem, 4.6vw, 3.6rem); font-weight:800; max-width:17ch; }
+  .sub { color:var(--muted); font-size:1.08rem; max-width:54ch; margin-top:16px; }
   .wrap { width:min(1200px, 100% - 32px); margin-inline:auto; }
-  h1, h2, h3 { font-family:var(--display); letter-spacing:-.025em; line-height:1.05; }
-  h2 { font-size:clamp(2rem, 4.4vw, 3.4rem); font-weight:800; max-width:18ch; }
-  .sub { color:var(--muted); font-size:1.08rem; max-width:56ch; margin-top:16px; }
 
-  .btn { display:inline-flex; align-items:center; gap:9px; padding:14px 24px; border-radius:999px; background:var(--accent); color:var(--accent-ink); text-decoration:none; white-space:nowrap; border:1px solid transparent; cursor:pointer; font:inherit; font-weight:600; transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s; }
-  .btn:hover { transform:translateY(-2px); box-shadow:0 12px 30px color-mix(in srgb, var(--accent) 32%, transparent); }
-  .btn:active { transform:scale(.98); }
-  .btn.ghost { background:transparent; color:var(--ink); border-color:var(--line); }
-  .btn.ghost:hover { box-shadow:none; border-color:var(--ink); }
+  /* Living background the glass refracts */
+  .aura { position:fixed; inset:-20vmax; z-index:-2; pointer-events:none; filter:blur(70px) saturate(130%); opacity:.85; }
+  .aura span { position:absolute; width:48vmax; height:48vmax; border-radius:50%; }
+  .aura span:nth-child(1) { background:var(--blob-a); top:8%; left:4%; }
+  .aura span:nth-child(2) { background:var(--blob-b); top:38%; left:52%; width:40vmax; height:40vmax; opacity:.7; }
+  .aura span:nth-child(3) { background:var(--blob-c); top:62%; left:10%; width:36vmax; height:36vmax; opacity:.55; }
+  .aura span:nth-child(4) { background:var(--blob-d); top:4%; left:62%; width:34vmax; height:34vmax; opacity:.45; }
+  .grain { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.07; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
 
-  header { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
-  nav { height:70px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-  .logo { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:1.35rem; text-decoration:none; letter-spacing:-.03em; }
-  .logo-mark { width:34px; height:34px; border-radius:10px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:1.15rem; }
-  .nav-links { display:flex; gap:30px; font-size:.95rem; }
-  .nav-links a { text-decoration:none; color:var(--muted); transition:color .2s; }
-  .nav-links a:hover { color:var(--ink); }
+  /* Glass material */
+  .glass { position:relative; isolation:isolate; background:linear-gradient(140deg, var(--glass-hi), var(--glass) 42%, var(--glass)); border:1px solid var(--edge-lo); border-radius:var(--r);
+    backdrop-filter:blur(26px) saturate(175%); -webkit-backdrop-filter:blur(26px) saturate(175%);
+    box-shadow:inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--edge-lo), inset 1px 0 0 var(--edge-lo), var(--shadow); }
+  .glass::before { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+    background:radial-gradient(420px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.22), transparent 55%); opacity:.9; transition:opacity .4s; }
+  .glass::after { content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none; padding:1px;
+    background:linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 35%, rgba(255,255,255,0) 65%, rgba(255,255,255,.22));
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background:color-mix(in srgb, var(--base) 88%, var(--ink)); backdrop-filter:none; -webkit-backdrop-filter:none; }
+    .aura { opacity:.25; }
+  }
 
-  .hero { display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center; padding:64px 0 80px; min-height:min(780px, calc(100dvh - 70px)); }
-  .hero h1 { font-size:clamp(2.6rem, 5.4vw, 4.7rem); font-weight:800; max-width:12ch; }
-  .hero h1 em { font-style:normal; color:var(--accent); }
-  .hero .sub { font-size:1.18rem; margin:22px 0 34px; max-width:42ch; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:14px 24px; border-radius:999px; color:#fff; font:inherit; font-weight:600; text-decoration:none; white-space:nowrap; cursor:pointer; border:1px solid rgba(255,255,255,.28);
+    background:linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 10px 30px -8px color-mix(in srgb, var(--accent) 65%, transparent);
+    transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:inset 0 1px 0 rgba(255,255,255,.5), 0 16px 40px -10px color-mix(in srgb, var(--accent) 75%, transparent); }
+  .btn:active { transform:scale(.97); }
+  .btn.clear { color:var(--ink); background:var(--glass); border-color:var(--edge-lo); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); box-shadow:inset 0 1px 0 var(--edge); }
+  .btn.clear:hover { box-shadow:inset 0 1px 0 var(--edge), 0 10px 30px -14px rgba(0,0,0,.4); }
+
+  /* Floating pill navigation */
+  header { position:fixed; top:14px; left:0; right:0; z-index:40; }
+  nav.glass { width:min(1000px, 100% - 24px); margin-inline:auto; border-radius:999px; height:62px; display:flex; align-items:center; justify-content:space-between; padding:0 8px 0 18px; gap:18px; }
+  .logo { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:800; font-size:1.25rem; letter-spacing:-.03em; text-decoration:none; }
+  .logo-mark { width:32px; height:32px; border-radius:10px; display:grid; place-items:center; color:#fff; font-size:1.05rem; background:linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+  .nav-links { display:flex; gap:6px; }
+  .nav-links a { text-decoration:none; color:var(--muted); font-size:.94rem; padding:8px 14px; border-radius:999px; transition:background .25s, color .25s; }
+  .nav-links a:hover { color:var(--ink); background:var(--glass); }
+  nav .btn { padding:11px 20px; }
+
+  /* Hero */
+  .hero { display:grid; grid-template-columns:1fr 1.05fr; gap:48px; align-items:center; padding:140px 0 72px; min-height:min(860px, 100dvh); }
+  .hero h1 { font-size:clamp(2.7rem, 5.6vw, 4.9rem); font-weight:800; max-width:12ch; }
+  .hero h1 em { font-style:normal; background:linear-gradient(100deg, var(--accent-2), var(--accent) 60%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero .sub { font-size:1.2rem; margin:22px 0 34px; max-width:40ch; }
   .actions { display:flex; flex-wrap:wrap; gap:12px; }
-  .stage { position:relative; aspect-ratio:1.18; }
-  .device { position:absolute; overflow:hidden; background:var(--card); border:1px solid var(--line); box-shadow:0 30px 80px -20px rgba(28,25,23,.28); }
-  .device iframe { border:0; transform-origin:0 0; pointer-events:none; position:absolute; top:0; left:0; }
-  .laptop { left:0; top:6%; width:88%; aspect-ratio:16/10; border-radius:14px; }
-  .laptop::before { content:''; position:absolute; inset:0 0 auto 0; height:26px; background:var(--surface); border-bottom:1px solid var(--line); z-index:1; }
-  .laptop .screen { position:absolute; inset:26px 0 0 0; overflow:hidden; }
-  .phone { right:0; bottom:0; width:31%; aspect-ratio:9/19; border-radius:30px; border:6px solid var(--ink); }
-  .phone .screen { position:absolute; inset:0; overflow:hidden; }
+  .stage { position:relative; aspect-ratio:1.12; }
+  .device { position:absolute; padding:10px; }
+  .device .screen { position:relative; overflow:hidden; width:100%; height:100%; border-radius:calc(var(--r) - 10px); background:#fff; }
+  .device iframe, .tile iframe { border:0; transform-origin:0 0; pointer-events:none; position:absolute; top:0; left:0; }
+  .laptop { left:0; top:4%; width:86%; aspect-ratio:16/10.6; }
+  .phone { right:0; bottom:2%; width:32%; aspect-ratio:9/19; border-radius:40px; padding:8px; }
+  .phone .screen { border-radius:32px; }
 
-  .strip { border-block:1px solid var(--line); padding:26px 0; }
-  .strip .wrap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px 40px; }
-  .strip div { display:flex; align-items:center; gap:10px; font-weight:500; }
-  .strip i { font-size:1.4rem; color:var(--accent); }
+  /* Niche marquee (the one marquee on the page) */
+  .ticker { margin:8px 0 0; padding:16px 0; border-radius:0; border-left:0; border-right:0; overflow:hidden; }
+  .ticker .track { display:flex; gap:44px; width:max-content; }
+  .ticker span { display:flex; align-items:center; gap:10px; font-weight:500; color:var(--muted); white-space:nowrap; }
+  .ticker i { color:var(--accent-2); font-size:1.3rem; }
 
-  section { padding:clamp(72px, 10vw, 128px) 0; }
+  section { padding:clamp(80px, 11vw, 140px) 0; }
 
+  /* Work bento */
   .bento { display:grid; grid-template-columns:repeat(6, 1fr); gap:18px; margin-top:52px; }
-  .tile { position:relative; display:block; text-decoration:none; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); background:var(--card); transition:transform .4s cubic-bezier(.16,1,.3,1), box-shadow .4s; }
-  .tile:hover { transform:translateY(-4px); box-shadow:0 24px 60px -24px rgba(28,25,23,.35); }
-  .tile .screen { position:relative; overflow:hidden; aspect-ratio:16/10; background:var(--surface); }
-  .tile iframe { border:0; transform-origin:0 0; pointer-events:none; position:absolute; top:0; left:0; }
-  .tile .meta { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px; }
+  .tile { display:flex; flex-direction:column; padding:10px; text-decoration:none; transition:transform .5s cubic-bezier(.16,1,.3,1); }
+  .tile:hover { transform:translateY(-6px); }
+  .tile .screen { position:relative; overflow:hidden; aspect-ratio:16/10; border-radius:calc(var(--r) - 10px); background:#fff; }
+  .tile .meta { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 12px 8px; }
   .tile .meta b { font-family:var(--display); font-size:1.2rem; letter-spacing:-.02em; }
   .tile .meta span { color:var(--muted); font-size:.92rem; display:block; }
-  .tile .meta i { font-size:1.3rem; transition:transform .3s; }
+  .tile .meta i { font-size:1.3rem; transition:transform .35s; }
   .tile:hover .meta i { transform:translate(3px, -3px); }
   .t1 { grid-column:span 4; } .t2 { grid-column:span 2; } .t3 { grid-column:span 3; } .t4 { grid-column:span 3; }
-  .t2 { display:flex; flex-direction:column; }
   .t2 .screen { aspect-ratio:auto; flex:1; min-height:260px; }
   .note { color:var(--muted); font-size:.9rem; margin-top:18px; }
 
-  .get { background:var(--surface); }
-  .get-grid { display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:start; }
-  .feature-list { display:grid; grid-template-columns:1fr 1fr; gap:34px 32px; }
-  .feature i { font-size:1.6rem; color:var(--accent); }
-  .feature h3 { font-size:1.18rem; margin:10px 0 6px; letter-spacing:-.01em; }
-  .feature p { color:var(--muted); font-size:.98rem; }
+  /* Features: sticky heading + glass stack */
+  .get { display:grid; grid-template-columns:.9fr 1.1fr; gap:56px; align-items:start; }
+  .get .head { position:sticky; top:120px; }
+  .stack { display:grid; gap:16px; }
+  .feature { display:grid; grid-template-columns:auto 1fr; gap:18px; padding:26px 28px; align-items:start; }
+  .feature .ico { width:50px; height:50px; border-radius:16px; display:grid; place-items:center; font-size:1.5rem; color:#fff; background:linear-gradient(180deg, var(--accent-2), var(--accent)); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+  .feature h3 { font-size:1.22rem; margin-bottom:4px; letter-spacing:-.01em; }
+  .feature p { color:var(--muted); }
 
-  .plans { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:18px; margin-top:52px; align-items:stretch; }
-  .plan { border:1px solid var(--line); border-radius:var(--r); padding:32px; background:var(--card); display:flex; flex-direction:column; }
-  .plan.star { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-  .plan.star .muted, .plan.star li { color:color-mix(in srgb, var(--bg) 78%, var(--ink)); }
+  /* Pricing */
+  .plans { display:grid; grid-template-columns:1fr 1.12fr 1fr; gap:18px; margin-top:52px; align-items:stretch; }
+  .plan { padding:34px; display:flex; flex-direction:column; }
+  .plan.star { transform:translateY(-14px); border-color:color-mix(in srgb, var(--accent) 55%, transparent);
+    box-shadow:inset 0 1px 0 var(--edge), 0 30px 80px -24px color-mix(in srgb, var(--accent) 55%, transparent); }
   .plan h3 { font-size:1.25rem; }
-  .plan .price { font-family:var(--display); font-size:2.8rem; font-weight:800; letter-spacing:-.03em; margin:14px 0 4px; }
+  .plan .price { font-family:var(--display); font-size:3rem; font-weight:800; letter-spacing:-.035em; margin:14px 0 2px; }
   .plan .muted { color:var(--muted); font-size:.95rem; }
   .plan ul { list-style:none; padding:0; display:grid; gap:12px; margin:26px 0 30px; flex:1; align-content:start; }
   .plan li { display:flex; gap:10px; color:var(--muted); }
-  .plan li i { color:var(--accent); font-size:1.15rem; margin-top:3px; }
+  .plan li i { color:var(--accent-2); font-size:1.15rem; margin-top:3px; }
   .plan .btn { justify-content:center; }
-  .plan.star .btn.ghost { color:var(--bg); border-color:color-mix(in srgb, var(--bg) 30%, transparent); }
-  .badge { align-self:flex-start; background:var(--accent); color:#fff; font-size:.8rem; font-weight:600; padding:4px 12px; border-radius:999px; margin-bottom:14px; }
-  .care { margin-top:22px; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; color:var(--muted); }
-  .care i { color:var(--accent); font-size:1.3rem; }
+  .badge { align-self:flex-start; font-size:.8rem; font-weight:600; padding:5px 12px; border-radius:999px; margin-bottom:14px; color:#fff; background:linear-gradient(180deg, var(--accent-2), var(--accent)); }
+  .care { margin-top:30px; padding:18px 24px; display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; border-radius:999px; width:fit-content; max-width:100%; }
+  .care i { color:var(--accent-2); font-size:1.3rem; }
+  .care span { color:var(--muted); }
   .care b { color:var(--ink); }
 
-  .steps { display:grid; grid-template-columns:repeat(4, 1fr); margin-top:56px; }
-  .step { position:relative; padding:0 28px 0 0; }
-  .step .dot { width:52px; height:52px; border-radius:50%; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); font-size:1.4rem; position:relative; z-index:1; }
-  .step:not(:last-child)::after { content:''; position:absolute; top:26px; left:52px; right:0; height:2px; background:var(--line); }
-  .step h3 { font-size:1.25rem; margin:20px 0 6px; }
-  .step p { color:var(--muted); font-size:.98rem; max-width:28ch; }
+  /* Process */
+  .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:52px; }
+  .step { padding:28px; }
+  .step .n { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:1.3rem; color:var(--accent-2); background:var(--glass-hi); box-shadow:inset 0 1px 0 var(--edge); }
+  .step h3 { font-size:1.22rem; margin:18px 0 6px; }
+  .step p { color:var(--muted); font-size:.98rem; }
 
-  .faq-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; }
-  details { border-bottom:1px solid var(--line); padding:22px 0; }
-  details:first-child { border-top:1px solid var(--line); }
-  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font-weight:600; font-size:1.1rem; }
+  /* FAQ */
+  .faq { display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:start; }
+  .faq-list { display:grid; gap:12px; }
+  details { padding:20px 26px; border-radius:20px; }
+  summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:20px; font-weight:600; font-size:1.08rem; }
   summary::-webkit-details-marker { display:none; }
-  summary i { color:var(--accent); transition:transform .3s; }
+  summary i { color:var(--accent-2); transition:transform .35s cubic-bezier(.16,1,.3,1); }
   details[open] summary i { transform:rotate(45deg); }
-  details p { color:var(--muted); margin-top:10px; max-width:62ch; }
+  details p { color:var(--muted); margin-top:10px; max-width:60ch; }
 
-  .contact { background:var(--ink); color:var(--bg); border-radius:32px; padding:clamp(32px, 6vw, 72px); display:grid; grid-template-columns:1fr 1fr; gap:48px; }
-  .contact h2 { color:var(--bg); }
-  .contact .sub { color:color-mix(in srgb, var(--bg) 72%, var(--ink)); }
-  .contact a.mail { color:var(--bg); font-weight:600; overflow-wrap:anywhere; }
+  /* Contact */
+  .contact { display:grid; grid-template-columns:1fr 1fr; gap:48px; padding:clamp(28px, 5vw, 64px); }
+  .contact a.mail { font-weight:600; overflow-wrap:anywhere; }
   form { display:grid; gap:16px; }
   .field { display:grid; gap:6px; }
-  .field label { font-size:.9rem; font-weight:500; color:color-mix(in srgb, var(--bg) 85%, var(--ink)); }
-  .field input, .field select, .field textarea { font:inherit; padding:13px 15px; border-radius:12px; border:1px solid color-mix(in srgb, var(--bg) 22%, var(--ink)); background:color-mix(in srgb, var(--bg) 8%, var(--ink)); color:var(--bg); width:100%; }
-  .field input::placeholder, .field textarea::placeholder { color:color-mix(in srgb, var(--bg) 55%, var(--ink)); }
-  .field input:focus, .field select:focus, .field textarea:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .field label { font-size:.9rem; font-weight:500; }
+  .field input, .field select, .field textarea { font:inherit; color:var(--ink); padding:13px 16px; border-radius:14px; width:100%;
+    background:color-mix(in srgb, var(--base) 55%, transparent); border:1px solid var(--edge-lo); box-shadow:inset 0 1px 2px rgba(0,0,0,.18); }
+  .field select option { color:#1c1714; }
+  .field input::placeholder, .field textarea::placeholder { color:color-mix(in srgb, var(--muted) 80%, transparent); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline:2px solid var(--accent-2); outline-offset:1px; }
   .row2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .err { color:#fca5a5; font-size:.88rem; min-height:1.2em; }
+  .err { color:#ffa8a8; font-size:.88rem; min-height:1.2em; }
+  @media (prefers-color-scheme: light) {
+    .err { color:#c92a2a; }
+    .hero h1 em { background:linear-gradient(100deg, #c2410c, #9a3412); -webkit-background-clip:text; background-clip:text; }
+    .plan li i, .care i, .step .n, summary i, .ticker i { color:#c2410c; }
+  }
 
-  footer { padding:44px 0 56px; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; color:var(--muted); font-size:.93rem; }
+  footer { padding:36px 0 56px; display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; color:var(--muted); font-size:.93rem; }
 
   @media (prefers-reduced-motion: no-preference) {
-    .reveal { opacity:0; transform:translateY(24px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); transition-delay:var(--d, 0s); }
-    .reveal.in { opacity:1; transform:none; }
-    .phone { animation:float 7s ease-in-out infinite; }
-    @keyframes float { 50% { transform:translateY(-10px); } }
+    .aura span { animation:drift 26s ease-in-out infinite alternate; }
+    .aura span:nth-child(2) { animation-duration:32s; animation-delay:-8s; }
+    .aura span:nth-child(3) { animation-duration:38s; animation-delay:-14s; }
+    .aura span:nth-child(4) { animation-duration:30s; animation-delay:-4s; }
+    @keyframes drift { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(6vmax,-4vmax) scale(1.12); } 100% { transform:translate(-5vmax,5vmax) scale(.94); } }
+    .ticker .track { animation:slide 40s linear infinite; }
+    @keyframes slide { to { transform:translateX(-50%); } }
+    .phone { animation:float 8s ease-in-out infinite; }
+    @keyframes float { 50% { transform:translateY(-12px); } }
+    .reveal { opacity:0; transform:translateY(26px); filter:blur(6px); transition:opacity 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1), filter 1s; transition-delay:var(--d, 0s); }
+    .reveal.in { opacity:1; transform:none; filter:none; }
+    .plan.star.reveal.in { transform:translateY(-14px); }
   }
   @media (max-width:960px) {
-    .hero, .get-grid, .faq-grid, .contact { grid-template-columns:1fr; }
-    .hero { min-height:0; padding:44px 0 64px; }
+    .hero, .get, .faq, .contact { grid-template-columns:1fr; }
+    .hero { min-height:0; padding:118px 0 56px; }
+    .get .head { position:static; }
     .nav-links { display:none; }
     .plans { grid-template-columns:1fr; }
-    .steps { grid-template-columns:1fr 1fr; gap:40px 0; }
-    .step:nth-child(2)::after { display:none; }
+    .plan.star, .plan.star.reveal.in { transform:none; }
+    .steps { grid-template-columns:1fr 1fr; }
     .bento { grid-template-columns:1fr; }
     .t1, .t2, .t3, .t4 { grid-column:auto; }
     .t2 .screen { aspect-ratio:16/10; flex:none; min-height:0; }
+    .care { border-radius:22px; }
   }
   @media (max-width:600px) {
-    .feature-list, .row2 { grid-template-columns:1fr; }
-    .steps { grid-template-columns:1fr; }
-    .step::after { display:none; }
+    .row2, .steps { grid-template-columns:1fr; }
     nav .btn { padding:10px 16px; font-size:.9rem; }
+    .logo span.word { display:none; }
   }
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="logo" href="#"><span class="logo-mark"><i class="ph-fill ph-bridge" aria-hidden="true"></i></span>SiteSetu</a>
+<div class="aura" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header><nav class="glass">
+  <a class="logo" href="#"><span class="logo-mark"><i class="ph-fill ph-bridge" aria-hidden="true"></i></span><span class="word">SiteSetu</span></a>
   <div class="nav-links"><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#faq">FAQ</a></div>
   <a class="btn" href="#contact">Get a free sample</a>
-</nav></div></header>
+</nav></header>
 
 <main>
   <div class="wrap hero">
@@ -177,39 +235,37 @@
       <p class="sub reveal" style="--d:.08s">Fast, mobile-first sites for local businesses in India. See a free sample before you pay anything.</p>
       <div class="actions reveal" style="--d:.16s">
         <a class="btn" href="#contact">Get a free sample <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
-        <a class="btn ghost" href="#work">See the work</a>
+        <a class="btn clear" href="#work">See the work</a>
       </div>
     </div>
-    <div class="stage reveal" style="--d:.2s" aria-hidden="true">
-      <div class="device laptop"><div class="screen" data-w="1280"><iframe src="work/masala-lane/" title="Masala Lane Kitchen sample" tabindex="-1"></iframe></div></div>
-      <div class="device phone"><div class="screen" data-w="390"><iframe src="work/studio-aura/" title="Studio Aura sample" tabindex="-1"></iframe></div></div>
+    <div class="stage reveal" style="--d:.22s" aria-hidden="true">
+      <div class="device laptop glass"><div class="screen" data-w="1280"><iframe src="work/masala-lane/" title="Masala Lane Kitchen sample" tabindex="-1"></iframe></div></div>
+      <div class="device phone glass"><div class="screen" data-w="390"><iframe src="work/studio-aura/" title="Studio Aura sample" tabindex="-1"></iframe></div></div>
     </div>
   </div>
 
-  <div class="strip"><div class="wrap">
-    <div><i class="ph ph-device-mobile" aria-hidden="true"></i>Built for phones first</div>
-    <div><i class="ph ph-whatsapp-logo" aria-hidden="true"></i>WhatsApp and call buttons</div>
-    <div><i class="ph ph-map-pin" aria-hidden="true"></i>Google Maps ready</div>
-    <div><i class="ph ph-lightning" aria-hidden="true"></i>Live in 3 to 4 days</div>
+  <div class="glass ticker" aria-label="Businesses we build for"><div class="track">
+    <span><i class="ph ph-fork-knife" aria-hidden="true"></i>Restaurants and cafes</span><span><i class="ph ph-scissors" aria-hidden="true"></i>Salons and spas</span><span><i class="ph ph-first-aid-kit" aria-hidden="true"></i>Clinics</span><span><i class="ph ph-barbell" aria-hidden="true"></i>Gyms</span><span><i class="ph ph-storefront" aria-hidden="true"></i>Local shops</span><span><i class="ph ph-graduation-cap" aria-hidden="true"></i>Coaching centres</span><span><i class="ph ph-house-line" aria-hidden="true"></i>Real estate</span><span><i class="ph ph-wrench" aria-hidden="true"></i>Repair services</span>
+    <span aria-hidden="true"><i class="ph ph-fork-knife"></i>Restaurants and cafes</span><span aria-hidden="true"><i class="ph ph-scissors"></i>Salons and spas</span><span aria-hidden="true"><i class="ph ph-first-aid-kit"></i>Clinics</span><span aria-hidden="true"><i class="ph ph-barbell"></i>Gyms</span><span aria-hidden="true"><i class="ph ph-storefront"></i>Local shops</span><span aria-hidden="true"><i class="ph ph-graduation-cap"></i>Coaching centres</span><span aria-hidden="true"><i class="ph ph-house-line"></i>Real estate</span><span aria-hidden="true"><i class="ph ph-wrench"></i>Repair services</span>
   </div></div>
 
   <section id="work"><div class="wrap">
     <h2 class="reveal">Sample websites, ready to click through</h2>
-    <p class="sub reveal">Each one is a real, working site. Your sample will use your name, services and location.</p>
+    <p class="sub reveal">Each one is a real, working site. Your sample uses your name, services and location.</p>
     <div class="bento">
-      <a class="tile t1 reveal" href="work/masala-lane/" target="_blank" rel="noopener">
+      <a class="tile glass t1 reveal" href="work/masala-lane/" target="_blank" rel="noopener">
         <div class="screen" data-w="1280"><iframe src="work/masala-lane/" title="Masala Lane Kitchen" tabindex="-1" loading="lazy"></iframe></div>
         <div class="meta"><div><b>Masala Lane Kitchen</b><span>Restaurant, Indore</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
       </a>
-      <a class="tile t2 reveal" style="--d:.08s" href="work/studio-aura/" target="_blank" rel="noopener">
+      <a class="tile glass t2 reveal" style="--d:.08s" href="work/studio-aura/" target="_blank" rel="noopener">
         <div class="screen" data-w="390"><iframe src="work/studio-aura/" title="Studio Aura" tabindex="-1" loading="lazy"></iframe></div>
         <div class="meta"><div><b>Studio Aura</b><span>Salon, Jaipur</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
       </a>
-      <a class="tile t3 reveal" href="work/smile-dental/" target="_blank" rel="noopener">
+      <a class="tile glass t3 reveal" href="work/smile-dental/" target="_blank" rel="noopener">
         <div class="screen" data-w="1280"><iframe src="work/smile-dental/" title="Smile Dental Studio" tabindex="-1" loading="lazy"></iframe></div>
         <div class="meta"><div><b>Smile Dental Studio</b><span>Dental clinic, Pune</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
       </a>
-      <a class="tile t4 reveal" style="--d:.08s" href="work/ironpeak/" target="_blank" rel="noopener">
+      <a class="tile glass t4 reveal" style="--d:.08s" href="work/ironpeak/" target="_blank" rel="noopener">
         <div class="screen" data-w="1280"><iframe src="work/ironpeak/" title="IronPeak Fitness" tabindex="-1" loading="lazy"></iframe></div>
         <div class="meta"><div><b>IronPeak Fitness</b><span>Gym, Lucknow</span></div><i class="ph ph-arrow-up-right" aria-hidden="true"></i></div>
       </a>
@@ -217,24 +273,24 @@
     <p class="note">These businesses are fictional samples that show the style and quality you get.</p>
   </div></section>
 
-  <section class="get"><div class="wrap get-grid">
-    <div>
+  <section style="padding-top:0"><div class="wrap get">
+    <div class="head">
       <h2 class="reveal">Everything a local business needs online</h2>
       <p class="sub reveal">No templates to fill in yourself. Tell us about your business and we handle the rest.</p>
     </div>
-    <div class="feature-list">
-      <div class="feature reveal"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i><h3>WhatsApp enquiries</h3><p>One tap from the site to a chat with you, so customers do not drift away.</p></div>
-      <div class="feature reveal" style="--d:.06s"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><h3>Found on Google</h3><p>Clean structure, local business data and fast loading help you show up in search.</p></div>
-      <div class="feature reveal"><i class="ph ph-images" aria-hidden="true"></i><h3>Your photos and menu</h3><p>Services, prices, gallery and opening hours, written clearly for your customers.</p></div>
-      <div class="feature reveal" style="--d:.06s"><i class="ph ph-key" aria-hidden="true"></i><h3>You own it</h3><p>The site and files are yours. No lock-in and no monthly builder fees.</p></div>
+    <div class="stack">
+      <div class="feature glass reveal"><span class="ico"><i class="ph ph-chat-circle-dots" aria-hidden="true"></i></span><div><h3>WhatsApp enquiries</h3><p>One tap from the site to a chat with you, so customers do not drift away.</p></div></div>
+      <div class="feature glass reveal"><span class="ico"><i class="ph ph-magnifying-glass" aria-hidden="true"></i></span><div><h3>Found on Google</h3><p>Clean structure, local business data and fast loading help you show up in search.</p></div></div>
+      <div class="feature glass reveal"><span class="ico"><i class="ph ph-map-trifold" aria-hidden="true"></i></span><div><h3>Map, hours and menu</h3><p>Directions, opening hours, services and prices, written clearly for your customers.</p></div></div>
+      <div class="feature glass reveal"><span class="ico"><i class="ph ph-key" aria-hidden="true"></i></span><div><h3>You own it</h3><p>The site and files are yours. No lock-in and no monthly builder fees.</p></div></div>
     </div>
   </div></section>
 
-  <section id="pricing"><div class="wrap">
+  <section id="pricing" style="padding-top:0"><div class="wrap">
     <h2 class="reveal">Simple, one-time pricing</h2>
     <p class="sub reveal">Pay 50% to start, the rest when you are happy. Final quote depends on what your business needs.</p>
     <div class="plans">
-      <div class="plan reveal">
+      <div class="plan glass reveal">
         <h3>Starter</h3>
         <div class="price">₹4,999</div><div class="muted">One-page site</div>
         <ul>
@@ -243,9 +299,9 @@
           <li><i class="ph ph-check" aria-hidden="true"></i>Google Maps location</li>
           <li><i class="ph ph-check" aria-hidden="true"></i>1 round of changes</li>
         </ul>
-        <a class="btn ghost" href="#contact" data-plan="Starter">Choose Starter</a>
+        <a class="btn clear" href="#contact" data-plan="Starter">Choose Starter</a>
       </div>
-      <div class="plan star reveal" style="--d:.06s">
+      <div class="plan glass star reveal" style="--d:.06s">
         <span class="badge">Most chosen</span>
         <h3>Standard</h3>
         <div class="price">₹8,999</div><div class="muted">Full business website</div>
@@ -258,7 +314,7 @@
         </ul>
         <a class="btn" href="#contact" data-plan="Standard">Choose Standard</a>
       </div>
-      <div class="plan reveal" style="--d:.12s">
+      <div class="plan glass reveal" style="--d:.12s">
         <h3>Premium</h3>
         <div class="price">₹16,999</div><div class="muted">Multi-page with extras</div>
         <ul>
@@ -267,35 +323,35 @@
           <li><i class="ph ph-check" aria-hidden="true"></i>Basic SEO and Google Business help</li>
           <li><i class="ph ph-check" aria-hidden="true"></i>30 days of support</li>
         </ul>
-        <a class="btn ghost" href="#contact" data-plan="Premium">Choose Premium</a>
+        <a class="btn clear" href="#contact" data-plan="Premium">Choose Premium</a>
       </div>
     </div>
-    <p class="care reveal"><i class="ph ph-shield-check" aria-hidden="true"></i><span><b>Optional care plan, ₹499/month:</b> hosting, small updates and backups handled for you.</span></p>
+    <p class="care glass reveal"><i class="ph ph-shield-check" aria-hidden="true"></i><span><b>Optional care plan, ₹499/month:</b> hosting, small updates and backups handled for you.</span></p>
   </div></section>
 
   <section id="process" style="padding-top:0"><div class="wrap">
     <h2 class="reveal">From first message to live site</h2>
     <div class="steps">
-      <div class="step reveal"><div class="dot"><i class="ph ph-envelope-simple" aria-hidden="true"></i></div><h3>Tell us</h3><p>Share your business name, services and location by email.</p></div>
-      <div class="step reveal" style="--d:.06s"><div class="dot"><i class="ph ph-eye" aria-hidden="true"></i></div><h3>See a free sample</h3><p>Within 24 hours you get a working sample of your site.</p></div>
-      <div class="step reveal" style="--d:.12s"><div class="dot"><i class="ph ph-handshake" aria-hidden="true"></i></div><h3>Approve and start</h3><p>Pick a plan, pay 50%, and send your photos and details.</p></div>
-      <div class="step reveal" style="--d:.18s"><div class="dot"><i class="ph ph-rocket-launch" aria-hidden="true"></i></div><h3>Go live</h3><p>Your site is online in 3 to 4 days, on your own domain.</p></div>
+      <div class="step glass reveal"><div class="n"><i class="ph ph-envelope-simple" aria-hidden="true"></i></div><h3>Tell us</h3><p>Share your business name, services and location by email.</p></div>
+      <div class="step glass reveal" style="--d:.06s"><div class="n"><i class="ph ph-eye" aria-hidden="true"></i></div><h3>See a free sample</h3><p>Within 24 hours you get a working sample of your site.</p></div>
+      <div class="step glass reveal" style="--d:.12s"><div class="n"><i class="ph ph-handshake" aria-hidden="true"></i></div><h3>Approve and start</h3><p>Pick a plan, pay 50%, and send your photos and details.</p></div>
+      <div class="step glass reveal" style="--d:.18s"><div class="n"><i class="ph ph-rocket-launch" aria-hidden="true"></i></div><h3>Go live</h3><p>Your site is online in 3 to 4 days, on your own domain.</p></div>
     </div>
   </div></section>
 
-  <section id="faq" style="padding-top:0"><div class="wrap faq-grid">
+  <section id="faq" style="padding-top:0"><div class="wrap faq">
     <h2 class="reveal">Common questions</h2>
-    <div class="reveal">
-      <details><summary>Is the sample really free?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. You only pay if you like the sample and want it live. No obligation.</p></details>
-      <details><summary>Do I need my own domain?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>It is recommended. We help you buy one (a .in domain is usually under ₹1,000 a year) and set it up for you.</p></details>
-      <details><summary>How do I pay?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>UPI or bank transfer. 50% to start the work, 50% when you approve the final site.</p></details>
-      <details><summary>Can I change things later?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Small edits are free for 14 days after launch. After that, the care plan covers updates, or we quote per change.</p></details>
-      <details><summary>Do you work outside my city?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Everything happens over email and calls, so we work with businesses across India and abroad.</p></details>
+    <div class="faq-list">
+      <details class="glass reveal"><summary>Is the sample really free?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. You only pay if you like the sample and want it live. No obligation.</p></details>
+      <details class="glass reveal"><summary>Do I need my own domain?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>It is recommended. We help you buy one (a .in domain is usually under ₹1,000 a year) and set it up for you.</p></details>
+      <details class="glass reveal"><summary>How do I pay?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>UPI or bank transfer. 50% to start the work, 50% when you approve the final site.</p></details>
+      <details class="glass reveal"><summary>Can I change things later?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Small edits are free for 14 days after launch. After that, the care plan covers updates, or we quote per change.</p></details>
+      <details class="glass reveal"><summary>Do you work outside my city?<i class="ph ph-plus" aria-hidden="true"></i></summary><p>Yes. Everything happens over email and calls, so we work with businesses across India and abroad.</p></details>
     </div>
   </div></section>
 
   <section id="contact" style="padding-top:0"><div class="wrap">
-    <div class="contact">
+    <div class="contact glass reveal">
       <div>
         <h2>Get a free sample of your website</h2>
         <p class="sub">Fill this in and your email app opens with the details ready to send. Or write directly to <a class="mail" href="mailto:abhaychaudharyvit@gmail.com">abhaychaudharyvit@gmail.com</a>.</p>
@@ -330,11 +386,11 @@
   var EMAIL = 'abhaychaudharyvit@gmail.com';
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Scale live site previews to fit their frames.
+  // Scale live site previews to fit their glass frames.
   function fit() {
     document.querySelectorAll('[data-w]').forEach(function (box) {
       var w = +box.dataset.w, f = box.querySelector('iframe');
-      if (box.clientWidth > w) w = 1280; // a phone preview in a wide frame shows the desktop layout instead
+      if (box.clientWidth > w) w = 1280; // a phone preview in a wide frame shows the desktop layout
       var s = box.clientWidth / w;
       if (!s) return;
       f.style.width = w + 'px'; f.style.height = Math.ceil(box.clientHeight / s) + 'px'; f.style.transform = 'scale(' + s + ')';
@@ -343,14 +399,25 @@
   fit();
   if ('ResizeObserver' in window) { var ro = new ResizeObserver(fit); document.querySelectorAll('[data-w]').forEach(function (b) { ro.observe(b); }); }
 
+  // Specular highlight follows the pointer across each glass panel (feedback that the surface is "live").
+  if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.glass').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
   // Reveal on scroll.
   var els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .1 });
     els.forEach(function (e) { io.observe(e); });
   } else els.forEach(function (e) { e.classList.add('in'); });
 
-  // Plan buttons preselect the plan.
+  // Plan buttons preselect the plan in the form.
   document.querySelectorAll('[data-plan]').forEach(function (a) {
     a.addEventListener('click', function () { document.getElementById('f-plan').value = a.dataset.plan; });
   });
