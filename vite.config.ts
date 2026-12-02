@@ -3,7 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
 
-// Deployed to https://abhayindia.github.io/sitesetu/ (GitHub Pages project site).
+// Deployed to https://abhayindia.github.io/sitesetu/ (GitHub Pages) and https://sitesetu.pages.dev (Cloudflare Pages, BASE_PATH=/).
 // Two pages: the SiteSetu homepage and the flagship animated sample site.
 export default defineConfig({
   // GitHub Pages serves the site under /sitesetu/; Cloudflare Pages (or any root host) sets BASE_PATH=/
