@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prebuild": "node scripts/policies.mjs",
+    "build:root": "node scripts/policies.mjs && tsc -b && vite build --base=/"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

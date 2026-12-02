@@ -388,6 +388,11 @@ export default function App() {
       </main>
       <footer className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-4 px-4 pb-14 pt-6 text-sm text-[var(--muted)]">
         <span>© {new Date().getFullYear()} SiteSetu. Websites for local businesses.</span>
+        <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Policies">
+          {[['terms', 'Terms'], ['privacy', 'Privacy'], ['refund', 'Refunds & cancellation'], ['delivery', 'Delivery'], ['contact', 'Contact']].map(([s, t]) => (
+            <a key={s} href={`${BASE}${s}.html`} className="hover:text-[var(--ink)]">{t}</a>
+          ))}
+        </nav>
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </footer>
     </SmoothScroll>
