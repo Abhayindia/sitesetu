@@ -1,6 +1,9 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import '../index.css'
 import MasalaLane from './MasalaLane'
 
-createRoot(document.getElementById('root')!).render(<StrictMode><MasalaLane /></StrictMode>)
+// Prerendered at build time (scripts/prerender.mjs): hydrate when markup is present; dev starts empty.
+const root = document.getElementById('root')!
+const app = <StrictMode><MasalaLane /></StrictMode>
+if (root.hasChildNodes()) hydrateRoot(root, app); else createRoot(root).render(app)

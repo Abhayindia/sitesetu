@@ -1,14 +1,12 @@
 // Flagship animated sample: Masala Lane Kitchen (a fictional restaurant).
-// Shows what an animated SiteSetu build looks like: ShaderGradient hero, GSAP SplitText headline,
+// Shows what an animated SiteSetu build looks like: WebGL gradient hero, CSS headline entrance,
 // pinned horizontal menu, scroll-scrubbed story text, Lenis smooth scrolling, Motion micro-interactions.
 import { useRef } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { motion } from 'motion/react'
 import { ArrowRight, Clock, ForkKnife, MapPin, WhatsappLogo, Fire, Leaf, CookingPot } from '@phosphor-icons/react'
 import { SmoothScroll, useGlassSheen } from '@/components/site/SmoothScroll'
 import { ShaderBg } from '@/components/site/ShaderBg'
-import SplitText from '@/components/SplitText'
 import CountUp from '@/components/CountUp'
 import { Magnetic } from '@/components/ui/magnetic'
 import { InfiniteSlider } from '@/components/ui/infinite-slider'
@@ -33,7 +31,7 @@ const reveal = {
 function Banner() {
   return (
     <div className="relative z-50 bg-[#2a1712] px-4 py-2 text-center text-sm text-[#f3e3d3]">
-      Sample website by SiteSetu. This restaurant is fictional. <a href={HOME} target="_top" className="ml-1 font-semibold text-[#f2a516] underline-offset-4 hover:underline">Get one for your business</a>
+      Sample website by SiteSetu. This restaurant is fictional. <a href={HOME} target="_top" className="ml-1 font-semibold text-[#f2a516] underline underline-offset-4">Get one for your business</a>
     </div>
   )
 }
@@ -50,15 +48,16 @@ function Hero() {
       </nav>
       <div className="relative z-10 mx-auto flex w-full max-w-[1240px] flex-1 flex-col justify-end px-4 pb-16">
         <h1 className="font-[Unbounded] text-[clamp(3rem,10vw,9.5rem)] font-bold uppercase leading-[0.92] tracking-[-0.04em] text-white">
-          <SplitText text="Slow-cooked." tag="span" splitType="chars" delay={30} duration={1} from={{ opacity: 0, y: 120, rotate: 6 }} to={{ opacity: 1, y: 0, rotate: 0 }} trigger="load" textAlign="left" className="block" />
-          <SplitText text="Served hot." tag="span" splitType="chars" delay={30} duration={1} from={{ opacity: 0, y: 120, rotate: 6 }} to={{ opacity: 1, y: 0, rotate: 0 }} trigger="load" textAlign="left" className="block text-[#ffd59a]" />
+          {/* Plain prerendered text with a transform-only CSS rise, so it paints (and counts for LCP) before JavaScript. */}
+          <span className="hero-rise block md:whitespace-nowrap">Slow-cooked.</span>
+          <span className="hero-rise block text-[#ffd59a]" style={{ '--d': '.1s' } as React.CSSProperties}>Served hot.</span>
         </h1>
-        <motion.div className="mt-8 flex flex-wrap items-end justify-between gap-6" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>
+        <div className="hero-rise mt-8 flex flex-wrap items-end justify-between gap-6" style={{ '--d': '.2s' } as React.CSSProperties}>
           <p className="max-w-[44ch] text-lg text-white/85">Home-style North Indian from a small family kitchen in Indore. Dal simmered overnight, breads straight from the tandoor, biryani every weekend.</p>
           <Magnetic intensity={0.3} range={140}>
             <a href="#menu" className="inline-flex items-center gap-2 rounded-full bg-[#f2a516] px-7 py-4 font-semibold text-[#2a1712] shadow-[0_14px_40px_-12px_rgba(242,165,22,.8)]">See the menu <ArrowRight weight="bold" /></a>
           </Magnetic>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
@@ -121,7 +120,7 @@ function Story() {
   useGSAP(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo('.story-word', { opacity: 0.15 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 70%', end: 'bottom 55%', scrub: true } })
+      gsap.fromTo('.story-word', { opacity: 0.4 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top 70%', end: 'bottom 55%', scrub: true } })
     })
     return () => mm.revert()
   }, { scope: ref })
@@ -192,7 +191,7 @@ export default function MasalaLane() {
         <Thali />
         <Visit />
       </main>
-      <footer className="bg-[#120c0a] px-4 py-10 text-center text-sm text-[#8f7a6b]">© {new Date().getFullYear()} Masala Lane Kitchen. A sample website by <a href={HOME} target="_top" className="text-[#f2a516]">SiteSetu</a>.</footer>
+      <footer className="bg-[#120c0a] px-4 py-10 text-center text-sm text-[#8f7a6b]">© {new Date().getFullYear()} Masala Lane Kitchen. A sample website by <a href={HOME} target="_top" className="text-[#f2a516] underline underline-offset-4">SiteSetu</a>.</footer>
     </SmoothScroll>
   )
 }

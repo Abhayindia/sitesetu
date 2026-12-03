@@ -13,13 +13,10 @@ import {
 } from '@phosphor-icons/react'
 import { SmoothScroll, useGlassSheen } from '@/components/site/SmoothScroll'
 import { ShaderBg } from '@/components/site/ShaderBg'
-import { LivePreview } from '@/components/site/LivePreview'
-import SplitText from '@/components/SplitText'
 import ShinyText from '@/components/ShinyText'
 import SpotlightCard from '@/components/SpotlightCard'
 import CountUp from '@/components/CountUp'
 import Magnet from '@/components/Magnet'
-import { TextEffect } from '@/components/ui/text-effect'
 import { Magnetic } from '@/components/ui/magnetic'
 import { InfiniteSlider } from '@/components/ui/infinite-slider'
 import { BorderTrail } from '@/components/ui/border-trail'
@@ -51,7 +48,7 @@ function Nav() {
   return (
     <header className="fixed inset-x-0 top-3.5 z-40 px-3">
       <nav className="glass mx-auto flex h-[62px] max-w-[1000px] items-center justify-between gap-4 rounded-full pl-4 pr-2">
-        <a href="#top" className="flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight">
+        <a href="#top" aria-label="SiteSetu home" className="flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight">
           <span className="grid size-8 place-items-center rounded-[10px] bg-gradient-to-b from-accent-2 to-accent text-white shadow-[inset_0_1px_0_rgba(255,255,255,.5)]"><Bridge weight="fill" /></span>
           <span className="max-sm:hidden">SiteSetu</span>
         </a>
@@ -73,29 +70,33 @@ function Hero() {
     <section id="top" className="relative isolate overflow-hidden">
       <ShaderBg preset={{ color1: '#f76707', color2: '#c2255c', color3: '#1a0f0b', speed: 0.22, strength: 3.4, density: 1.2 }} />
       {/* Scrims keep white hero text above WCAG AA on the brightest parts of the shader. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent max-lg:from-black/60 max-lg:via-black/45" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/30 to-transparent max-lg:from-black/55 max-lg:via-black/30" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--base)]" />
-      <div className="relative mx-auto grid min-h-[100dvh] max-w-[1200px] items-center gap-12 px-4 pb-20 pt-32 lg:grid-cols-[1fr_1.05fr]">
+      <div className="relative mx-auto grid min-h-[100dvh] max-w-[1200px] items-center gap-12 px-4 pb-20 pt-32 max-sm:min-h-[88svh] max-sm:items-start max-sm:pt-36 lg:grid-cols-[1fr_1.05fr]">
         <div>
+          {/* Hero copy is plain prerendered text with a CSS, transform-only rise: it is visible in the first paint, so it
+              can be the LCP element without waiting for JavaScript (DESIGN-RULES.md section 2). */}
           <h1 className="font-display text-[clamp(2.7rem,5.8vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white">
-            <SplitText text="Websites that bring customers" tag="span" splitType="words, chars" delay={18} duration={0.9} from={{ opacity: 0, y: 60 }} to={{ opacity: 1, y: 0 }} trigger="load" textAlign="left" className="block" />
-            <SplitText text="to your door" tag="span" splitType="words, chars" delay={18} duration={0.9} from={{ opacity: 0, y: 60 }} to={{ opacity: 1, y: 0 }} trigger="load" textAlign="left" className="block text-[#ffd8a8]" />
+            <span className="hero-rise block">Websites that bring customers</span>
+            <span className="hero-rise block text-[#ffd8a8]" style={{ '--d': '.08s' } as React.CSSProperties}>to your door</span>
           </h1>
-          <TextEffect per="word" preset="fade-in-blur" delay={0.7} as="p" className="mt-6 max-w-[40ch] text-xl leading-relaxed text-white/80">
+          <p className="hero-rise mt-6 max-w-[40ch] text-xl leading-relaxed text-white/80" style={{ '--d': '.16s' } as React.CSSProperties}>
             Fast, mobile-first sites for local businesses in India. See a free sample before you pay anything.
-          </TextEffect>
-          <motion.div className="mt-9 flex flex-wrap gap-3" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
+          </p>
+          <div className="hero-rise mt-9 flex flex-wrap gap-3" style={{ '--d': '.24s' } as React.CSSProperties}>
             <Magnetic intensity={0.3} range={140}><a href="#contact" className="btn-primary">Get a free sample <ArrowRight weight="bold" /></a></Magnetic>
             <Magnetic intensity={0.2} range={120}><a href="#work" className="btn-ghost !border-white/30 !bg-white/10 !text-white">See the work</a></Magnetic>
-          </motion.div>
-        </div>
-        <motion.div className="relative aspect-[1.12] max-lg:mx-auto max-lg:w-full max-lg:max-w-[560px]" initial={{ opacity: 0, y: 40, rotateX: 12 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 0.5, duration: 1.3, ease: [0.16, 1, 0.3, 1] }} style={{ perspective: 1200 }} aria-hidden="true">
-          <div className="glass absolute left-0 top-[4%] w-[86%] rounded-[26px] p-2.5">
-            <LivePreview src={`${BASE}work/masala-lane/`} title="Masala Lane Kitchen sample" lazy={false} className="aspect-[16/10.6] rounded-[17px]" />
           </div>
-          <motion.div className="glass absolute bottom-[2%] right-0 w-[32%] rounded-[40px] p-2" animate={{ y: [0, -12, 0] }} transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}>
-            <LivePreview src={`${BASE}work/studio-aura/`} title="Studio Aura sample" width={390} lazy={false} className="aspect-[9/19] rounded-[32px]" />
-          </motion.div>
+        </div>
+        {/* Decorative, so hidden on phones: there it would only compete with the headline for bandwidth. */}
+        <motion.div className="relative aspect-[1.12] max-sm:hidden max-lg:mx-auto max-lg:w-full max-lg:max-w-[560px]" initial={{ y: 40, rotateX: 12 }} animate={{ y: 0, rotateX: 0 }} transition={{ delay: 0.5, duration: 1.3, ease: [0.16, 1, 0.3, 1] }} style={{ perspective: 1200 }} aria-hidden="true">
+          {/* Static WebP posters, not live iframes: they keep the hero fast (DESIGN-RULES.md section 2). */}
+          <div className="glass absolute left-0 top-[4%] w-[86%] rounded-[26px] p-2.5">
+            <img src={`${BASE}posters/masala-lane-d.webp`} alt="" width={960} height={600} fetchPriority="high" decoding="async" className="aspect-[16/10] w-full rounded-[17px] object-cover object-top" />
+          </div>
+          <div className="glass absolute bottom-[2%] right-0 w-[32%] rounded-[40px] p-2">
+            <img src={`${BASE}posters/studio-aura-m.webp`} alt="" width={390} height={820} decoding="async" className="aspect-[9/19] w-full rounded-[32px] object-cover object-top" />
+          </div>
         </motion.div>
       </div>
     </section>
@@ -145,7 +146,7 @@ function Showcase() {
         </div>
         {WORK.map((w) => (
           <a key={w.slug} href={`${BASE}work/${w.slug}/`} target="_blank" rel="noopener" className="show-card glass group block shrink-0 rounded-[28px] p-2.5 lg:w-[58vw] xl:w-[52vw]">
-            <LivePreview src={`${BASE}work/${w.slug}/`} title={w.name} className="aspect-[16/10] rounded-[19px]" />
+            <img src={`${BASE}posters/${w.slug}-d.webp`} alt={`${w.name} sample website, home page`} width={960} height={600} loading="lazy" decoding="async" className="aspect-[16/10] w-full rounded-[19px] object-cover object-top" />
             <div className="flex items-center justify-between gap-4 px-3 pb-2 pt-4">
               <div>
                 <b className="font-display text-xl tracking-tight">{w.name}</b>

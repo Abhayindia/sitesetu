@@ -352,6 +352,7 @@ const SplitText = ({
       const splitInstance = new GSAPSplitText(el, {
         type: splitType,
         smartWrap: true,
+        aria: 'hidden', // the visible split pieces are aria-hidden; an sr-only copy of the text is rendered beside them
         autoSplit: splitType === 'lines',
         mask: mask ? unit : undefined,
         linesClass: 'split-line',
@@ -441,8 +442,11 @@ const SplitText = ({
     hoverEffect === 'none' && (from !== undefined || to !== undefined || effect === 'rise' || effect === 'fade');
 
   return (
+    <>
+    <span className="sr-only">{text}</span>
     <Tag
       key={text}
+      aria-hidden="true"
       ref={ref}
       className={`split-parent inline-block whitespace-normal ${clip ? 'overflow-hidden' : 'overflow-visible'} ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
       style={{
@@ -454,6 +458,7 @@ const SplitText = ({
     >
       {text}
     </Tag>
+    </>
   );
 };
 
