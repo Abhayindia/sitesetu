@@ -2,7 +2,7 @@
 // as short declarative pairs (second half muted), black pill buttons, a full-bleed cinematic panel and hairline-ruled
 // lists. Motion: Lenis smooth scroll + GSAP ScrollTrigger (pinned showcase) + Motion (reveals, FAQ).
 // Everything degrades to static under prefers-reduced-motion. Hero text is prerendered (DESIGN-RULES.md section 2).
-import { useRef, useState } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -12,7 +12,7 @@ import { ShaderBg } from '@/components/site/ShaderBg'
 import { InView } from '@/components/ui/in-view'
 
 const BASE = import.meta.env.BASE_URL
-const EMAIL = 'abhaychaudharyvit@gmail.com'
+const EMAIL = 'infositesetu@gmail.com'
 const d = (s: string) => ({ '--d': s }) as React.CSSProperties
 
 const WORK = [
@@ -55,13 +55,70 @@ function Nav() {
   )
 }
 
+/** Each word rises out of a mask on load. Transform only, so the headline still counts as painted for LCP. */
+function Words({ text, start }: { text: string; start: number }) {
+  const words = text.split(' ')
+  return <>{words.map((w, i) => (
+    <Fragment key={i}><span className="word-mask"><span className="word-rise" style={d(`${start + i * 0.08}s`)}>{w}</span></span>{i < words.length - 1 ? ' ' : ''}</Fragment>
+  ))}</>
+}
+
+/** Endless band of the businesses we build for (CSS only; pauses on hover and for reduced motion). */
+const KINDS = ['Dentists', 'Barbers', 'Cafés', 'Gyms', 'Salons', 'Plumbers', 'Bakeries', 'Clinics', 'Lawyers', 'Garages', 'Florists', 'Hotels', 'Tutors', 'Vets', 'Boutiques', 'Restaurants']
+function Marquee() {
+  const row = KINDS.map((k) => <span key={k} className="marquee-item">{k}<i aria-hidden="true">✦</i></span>)
+  return (
+    <div className="marquee mt-[clamp(56px,8vw,112px)]" aria-label={`We build for ${KINDS.join(', ')} and every other local business.`}>
+      <div className="marquee-track" aria-hidden="true">{row}{row}</div>
+    </div>
+  )
+}
+
+/**
+ * Scroll motion (desktop and mobile, skipped for reduced motion):
+ * - section headings fill in word by word as they scroll into view (scrubbed),
+ * - the hero screenshot drifts up and settles (parallax),
+ * - rows and cards lift in with a slight stagger.
+ */
+function useSiteMotion() {
+  useGSAP(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.utils.toArray<HTMLElement>('.paper .h2').forEach((h) => {
+        // Wrap each word in a span once (text nodes only, so nested .soft spans keep their colour).
+        if (!h.dataset.split) {
+          const walk = (n: Node) => {
+            for (const c of [...n.childNodes]) {
+              if (c.nodeType === 3 && c.textContent?.trim()) {
+                const frag = document.createDocumentFragment()
+                c.textContent.split(/(\s+)/).forEach((p) => {
+                  if (!p) return
+                  if (/^\s+$/.test(p)) frag.append(p)
+                  else { const s = document.createElement('span'); s.className = 'fill-w'; s.textContent = p; frag.append(s) }
+                })
+                c.replaceWith(frag)
+              } else if (c.nodeType === 1) walk(c)
+            }
+          }
+          walk(h)
+          h.dataset.split = '1'
+        }
+        gsap.fromTo(h.querySelectorAll('.fill-w'), { opacity: 0.14 }, { opacity: 1, stagger: 0.08, ease: 'none', scrollTrigger: { trigger: h, start: 'top 88%', end: 'top 45%', scrub: true } })
+      })
+      const shot = document.querySelector('.hero-shot')
+      if (shot) gsap.fromTo(shot, { yPercent: 6, scale: 0.96 }, { yPercent: -4, scale: 1, ease: 'none', scrollTrigger: { trigger: '.hero-panel', start: 'top 85%', end: 'bottom top', scrub: true } })
+    })
+    return () => mm.revert()
+  })
+}
+
 function Hero() {
   return (
     <section id="top" className="pt-[clamp(40px,7vw,104px)]">
       <div className={wrap}>
         <p className="hero-rise label dot">AI growth suite for local businesses</p>
-        <h1 className="hero-rise display mt-[22px] max-w-[14ch] text-[clamp(3.1rem,8.6vw,6.6rem)]" style={d('.05s')}>
-          Get found. <span className="soft">Get chosen.</span>
+        <h1 className="display mt-[22px] max-w-[14ch] text-[clamp(3.1rem,8.6vw,6.6rem)]">
+          <Words text="Get found." start={0.05} /> <span className="soft"><Words text="Get chosen." start={0.21} /></span>
         </h1>
         <div className="hero-rise mt-[clamp(28px,4vw,52px)] grid items-end gap-6 md:grid-cols-[1fr_auto]" style={d('.12s')}>
           <p className="max-w-[38ch] text-[clamp(1.15rem,1.7vw,1.5rem)] font-[520] leading-[1.35] tracking-[-0.008em]">
@@ -75,9 +132,9 @@ function Hero() {
       </div>
       {/* Cinematic panel: the CSS aura paints first; the WebGL gradient loads after the page (desktop only).
           One <picture>, so phones download only the phone poster. */}
-      <div className="hero-rise relative isolate mx-auto mt-[clamp(36px,5vw,72px)] aspect-[16/8] w-[min(1500px,100%-20px)] overflow-hidden rounded-[clamp(20px,2.4vw,32px)] max-sm:aspect-[4/5]" style={d('.18s')}>
-        <ShaderBg preset={{ color1: '#f4a96a', color2: '#e9b8a4', color3: '#efe6da', speed: 0.18, strength: 2.6, density: 1.1 }} />
-        <div className="absolute left-1/2 top-[11%] w-[70%] -translate-x-1/2 rounded-[22px] bg-white/70 p-2 shadow-[0_40px_90px_-30px_rgba(60,30,10,.45)] max-sm:top-[9%] max-sm:w-[62%] max-sm:rounded-[34px]">
+      <div className="hero-rise hero-panel relative isolate mx-auto mt-[clamp(36px,5vw,72px)] aspect-[16/8] w-[min(1500px,100%-20px)] overflow-hidden rounded-[clamp(20px,2.4vw,32px)] max-sm:aspect-[4/5]" style={d('.18s')}>
+        <div className="hero-glass absolute inset-0" aria-hidden="true" />
+        <div className="hero-shot absolute left-1/2 top-[11%] w-[70%] -translate-x-1/2 rounded-[22px] bg-white/70 p-2 shadow-[0_40px_90px_-30px_rgba(60,30,10,.45)] max-sm:top-[9%] max-sm:w-[62%] max-sm:rounded-[34px]">
           <picture>
             <source media="(max-width: 639px)" srcSet={`${BASE}posters/studio-aura-m.webp`} width={390} height={820} />
             <img src={`${BASE}posters/masala-lane-d.webp`} alt="A sample website built by SiteSetu" width={960} height={600} fetchPriority="high" decoding="async" className="aspect-[16/10] w-full rounded-[15px] object-cover object-top max-sm:aspect-[9/19] max-sm:rounded-[27px]" />
@@ -317,13 +374,20 @@ function Contact() {
 }
 
 export default function App() {
+  useSiteMotion()
   return (
     <SmoothScroll>
       <div className="paper">
+        {/* Whole-page backdrop: a slow warm WebGL gradient (desktop) over a CSS aura, under a paper veil for contrast. */}
+        <div className="page-bg" aria-hidden="true">
+          <ShaderBg preset={{ color1: '#f4a46c', color2: '#eab3a2', color3: '#f2e6d8', speed: 0.14, strength: 2.6, density: 1 }} />
+          <div className="page-veil" />
+        </div>
         <Nav />
         <main>
           <Hero />
           <Facts />
+          <Marquee />
           <Suite />
           <Showcase />
           <Process />

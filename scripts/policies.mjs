@@ -10,7 +10,7 @@ const OUT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'pu
 const BIZ = {
   name: 'SiteSetu',
   owner: 'Abhay Chaudhary',
-  email: 'abhaychaudharyvit@gmail.com',
+  email: 'infositesetu@gmail.com',
   country: 'India',
   // Fill these in (Razorpay usually asks for a phone number and an address on the Contact page):
   phone: '',

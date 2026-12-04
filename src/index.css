@@ -121,3 +121,46 @@ body:has(.paper) { background: #f2efe8; }
   .hero-rise { animation: hero-rise .9s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--d, 0s); }
 }
 @keyframes hero-rise { from { transform: translateY(26px); } }
+
+/* Whole-page backdrop (impact-style): fixed behind every section, so the page reads as one continuous scene.
+   The veil keeps text contrast at 4.5:1+ over the brightest part of the gradient. */
+.paper { background: transparent; position: relative; isolation: isolate; }
+.page-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.page-veil { position: absolute; inset: 0;
+  background: radial-gradient(130% 90% at 50% 0%, color-mix(in srgb, #f2efe8 22%, transparent), color-mix(in srgb, #f2efe8 52%, transparent) 75%); }
+/* Muted text a little darker than before, so it stays at 4.5:1 or more on the warmest part of the backdrop. */
+.paper { --muted: color-mix(in srgb, #141414 72%, #f2efe8); }
+.paper .aura span:nth-child(1) { --c: #f4a46c; }
+.paper .aura span:nth-child(2) { --c: #eab3a2; }
+.paper .aura span:nth-child(3) { --c: #f5cf94; }
+.hero-glass { background: linear-gradient(160deg, rgba(255,255,255,.42), rgba(255,255,255,.08) 60%); border: 1px solid rgba(255,255,255,.6); border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8); }
+
+/* Hero headline: each word rises out of a mask (transform only). */
+.word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; margin-bottom: -.06em; }
+.word-rise { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .word-rise { animation: word-rise 1s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--d, 0s); }
+}
+@keyframes word-rise { from { transform: translateY(105%); } }
+
+/* Scroll-filled headings (spans added by useSiteMotion). */
+.fill-w { will-change: opacity; }
+
+/* Business-type marquee. */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding-block: clamp(18px, 2.4vw, 30px);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent); }
+.marquee-track { display: flex; width: max-content; }
+.marquee-item { display: inline-flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); padding-right: clamp(18px, 2.4vw, 36px);
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem); font-weight: 600; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+.marquee-item:nth-child(even) { color: transparent; -webkit-text-stroke: 1.2px var(--ink); }
+.marquee-item i { font-style: normal; font-size: .4em; color: var(--color-accent); -webkit-text-stroke: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track { animation: marquee 48s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Buttons: the arrow nudges forward on hover. */
+.pill svg { transition: transform .35s var(--ease-out-expo); }
+.pill:hover svg { transform: translateX(3px); }
