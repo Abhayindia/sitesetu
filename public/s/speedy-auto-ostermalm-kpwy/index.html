@@ -13,6 +13,7 @@
 <meta property="og:image" content="https://speedybilservice.se/wp-content/uploads/2023/04/SPEEDY_FB-Share-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#111316">
+<meta name="sitesetu-layout" content="auto/pill/centered/rows/statement/block">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23ff6b1a'%2F%3E%3Ctext%20x%3D'32'%20y%3D'43'%20font-family%3D'Arial'%20font-weight%3D'700'%20font-size%3D'30'%20fill%3D'%23111111'%20text-anchor%3D'middle'%3ES%3C%2Ftext%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap">
@@ -33,7 +34,7 @@
     --ease:cubic-bezier(.16,1,.3,1);
   }
   * { box-sizing:border-box; margin:0; }
-  html { scroll-behavior:smooth; scroll-padding-top:84px; }
+  html { scroll-behavior:smooth; scroll-padding-top:90px; }
   body { font-family:var(--text); font-size:17px; line-height:1.55; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
   a { color:inherit; }
   img { max-width:100%; display:block; }
@@ -41,7 +42,7 @@
   .i { width:1.15em; height:1.15em; flex-shrink:0; }
   .mk { width:1.2em; height:1.2em; flex-shrink:0; }
   .wrap { width:min(1280px, 100% - 40px); margin-inline:auto; }
-  .display, h1, h2, .art-name { font-family:var(--display); font-weight:700; letter-spacing:-.01em; text-transform:uppercase; }
+  h1, h2, .art-name, .poster-head, .state { font-family:var(--display); font-weight:700; letter-spacing:-.01em; text-transform:uppercase; }
   h1, h2 { text-wrap:balance; }
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:50px; padding:0 26px; border-radius:var(--r-btn); background:var(--accent); color:var(--on-accent); text-decoration:none; font-size:15px; font-weight:600; letter-spacing:.01em; white-space:nowrap; border:1px solid transparent; transition:transform .3s var(--ease), filter .25s; }
   .btn:hover { filter:brightness(1.08); }
@@ -49,9 +50,12 @@
   .btn.ghost { background:transparent; color:var(--ink); border-color:color-mix(in srgb, var(--ink) 28%, var(--bg)); }
   .btn.ghost:hover { border-color:var(--ink); filter:none; }
   .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .actions.center { justify-content:center; }
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-right:10px; vertical-align:1px; box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
   .eyebrow { font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+  .stars { color:#f5a400; letter-spacing:2px; font-size:14px; }
 
+  /* Navigation: bar | pill | center */
   header.site { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter:saturate(150%) blur(14px); -webkit-backdrop-filter:saturate(150%) blur(14px); border-bottom:1px solid transparent; transition:border-color .3s, box-shadow .3s; }
   header.site.scrolled { border-color:var(--line); box-shadow:0 8px 30px rgba(0,0,0,.35); }
   nav { display:flex; align-items:center; justify-content:space-between; height:72px; gap:20px; }
@@ -63,22 +67,44 @@
   .links a { text-decoration:none; color:var(--muted); transition:color .2s; }
   .links a:hover { color:var(--ink); }
   nav .btn { min-height:42px; padding:0 20px; }
+  header.nav-pill { background:none; backdrop-filter:none; -webkit-backdrop-filter:none; border:0; padding-top:12px; }
+  header.nav-pill.scrolled { box-shadow:none; }
+  header.nav-pill nav { height:64px; padding:0 8px 0 14px; border-radius:999px; background:color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter:saturate(150%) blur(16px); -webkit-backdrop-filter:saturate(150%) blur(16px); border:1px solid var(--line); box-shadow:0 12px 40px rgba(0,0,0,.4); }
+  header.nav-pill nav .btn { border-radius:999px; }
+  header.nav-center nav { display:grid; grid-template-columns:1fr auto 1fr; }
+  header.nav-center .links { gap:24px; }
+  header.nav-center .nav-end { display:flex; justify-content:flex-end; }
 
+  /* Hero: shared */
   h1 { font-size:clamp(2.9rem, 7vw, 6.2rem); line-height:0.92; margin-top:22px; }
   .lede { font-size:clamp(1.1rem, 1.6vw, 1.35rem); line-height:1.5; color:var(--muted); max-width:40ch; margin:24px 0 32px; }
   .media { position:relative; overflow:hidden; background:var(--tint); isolation:isolate; }
-  .media img { width:100%; height:100%; object-fit:cover; }
+  .media img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; }
+  .media.fill { position:absolute; inset:0; border-radius:inherit; }
   .badge { position:absolute; left:-18px; top:28px; z-index:2; display:grid; gap:2px; padding:16px 20px; border-radius:min(var(--r), 20px); background:var(--bg); color:var(--ink); box-shadow:0 20px 50px rgba(0,0,0,.5); border:1px solid var(--line); }
   .badge b { font-family:var(--display); font-size:2rem; line-height:1; }
   .badge span { font-size:13px; color:var(--muted); }
-  .badge .stars { color:#f5a400; letter-spacing:2px; font-size:14px; }
+  .badge .stars { color:#f5a400; }
+  .mini { display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding:24px; border-radius:var(--r); overflow:hidden; }
+  .mini > .mk { width:30px; height:30px; margin-bottom:auto; }
+  .mini b { font-family:var(--display); font-weight:700; font-size:clamp(1.6rem, 2.6vw, 2.6rem); line-height:1.05; letter-spacing:-.01em; }
+  .mini > span:last-child { font-size:14px; opacity:.8; }
+  .mini.accent { background:var(--accent); color:var(--on-accent); }
+  .mini.accent .stars { color:var(--on-accent); margin-bottom:auto; }
+  .mini.tint { background:var(--tint); }
+  .mini.tint > .mk { color:var(--accent); }
 
+  /* split / reverse */
   .hero-split { padding:clamp(28px, 5vw, 72px) 0 clamp(48px, 6vw, 96px); }
   .split { display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(32px, 5vw, 80px); align-items:center; }
+  .rev .split { grid-template-columns:.92fr 1.08fr; }
+  .rev .split-media { order:-1; }
+  .rev .badge { left:auto; right:-18px; }
   .split-media { position:relative; }
   .media.tall { aspect-ratio:4/5; border-radius:var(--r); }
   .hero-split h1 { font-size:clamp(2.8rem, 6vw, 5.4rem); }
 
+  /* fullbleed */
   .hero-full { position:relative; min-height:min(92vh, 880px); display:flex; align-items:flex-end; overflow:hidden; isolation:isolate; padding:clamp(120px, 18vh, 200px) 0 clamp(48px, 7vw, 96px); }
   .media.full { position:absolute; inset:0; z-index:-2; }
   .hero-full .art-name { display:none; }
@@ -87,17 +113,55 @@
   .hero-full h1 { font-size:clamp(3.2rem, 9vw, 8rem); max-width:13ch; }
   .hero-full .lede { color:color-mix(in srgb, var(--ink) 82%, var(--bg)); }
 
+  /* editorial */
   .hero-ed { padding:clamp(36px, 6vw, 96px) 0 0; }
   .hero-ed h1 { font-size:clamp(3rem, 8.4vw, 7.4rem); max-width:14ch; }
   .hero-foot { display:grid; grid-template-columns:1fr auto; gap:32px; align-items:end; margin-top:clamp(20px, 3vw, 40px); }
   .hero-foot .lede { margin:0; }
   .ed-media { position:relative; width:min(1480px, 100% - 20px); margin:clamp(36px, 5vw, 72px) auto 0; }
   .media.wide { aspect-ratio:16/7.5; border-radius:var(--r); }
-  .ed-media .badge { left:auto; right:clamp(16px, 4vw, 48px); bottom:auto; top:clamp(16px, 4vw, 48px); }
+  .ed-media .badge { left:auto; right:clamp(16px, 4vw, 48px); top:clamp(16px, 4vw, 48px); }
+
+  /* centered */
+  .hero-center { padding:clamp(40px, 7vw, 110px) 0 0; }
+  .center { text-align:center; display:flex; flex-direction:column; align-items:center; }
+  .center h1 { font-size:clamp(3rem, 7.6vw, 6.8rem); max-width:16ch; }
+  .center .lede { margin-inline:auto; }
+  .center > .fade-up { align-self:stretch; }
+  .cards3 { display:grid; grid-template-columns:1fr 1.7fr 1fr; gap:16px; align-items:end; margin-top:clamp(40px, 6vw, 80px); }
+  .cards3 .side { aspect-ratio:3/4; }
+  .media.card { aspect-ratio:4/3.2; border-radius:var(--r); }
+
+  /* mosaic */
+  .hero-mosaic { padding:clamp(28px, 5vw, 72px) 0 clamp(40px, 5vw, 80px); }
+  .mosaic { display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px, 5vw, 72px); align-items:center; }
+  .hero-mosaic h1 { font-size:clamp(2.8rem, 5.8vw, 5.2rem); }
+  .mo-grid { display:grid; grid-template-columns:1.25fr .75fr; grid-template-rows:1fr 1fr; gap:12px; height:min(640px, 76vh); }
+  .mo-a { position:relative; grid-row:span 2; border-radius:var(--r); overflow:hidden; }
+  .mo-c b { font-size:clamp(1.2rem, 1.8vw, 1.7rem); }
+  .mo-a .art-name { font-size:clamp(1.6rem, 3vw, 2.8rem); }
+
+  /* frame */
+  .hero-frame { padding:12px 0 clamp(40px, 5vw, 80px); }
+  .frame { width:min(1440px, 100% - 24px); margin-inline:auto; display:grid; grid-template-columns:1.05fr .95fr; min-height:min(84vh, 760px); border-radius:calc(var(--r) + 8px); background:var(--tint); overflow:hidden; }
+  .frame-text { padding:clamp(32px, 6vw, 96px); align-self:center; }
+  .hero-frame h1 { font-size:clamp(2.8rem, 5.8vw, 5.4rem); }
+  .frame-media { position:relative; min-height:420px; }
+  .frame-media .badge { left:24px; top:24px; }
+
+  /* poster */
+  .hero-poster { padding:clamp(28px, 5vw, 64px) 0 0; }
+  .poster-name { line-height:0.9; letter-spacing:-.01em; margin-top:14px; overflow-wrap:anywhere; }
+  .poster-foot { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(32px, 5vw, 72px); margin-top:clamp(28px, 4vw, 56px); align-items:start; }
+  .poster-head { font-size:clamp(1.6rem, 2.8vw, 2.6rem); line-height:1.1; }
+  .poster-foot .lede { margin:18px 0 28px; }
+  .poster-media { position:relative; aspect-ratio:16/10.5; border-radius:var(--r); overflow:hidden; }
+  .poster-media .badge { left:auto; right:20px; top:20px; }
+  .hero-poster .art-name { display:none; }
 
   .band { border-block:1px solid var(--line); padding:20px 0; margin-top:clamp(40px, 5vw, 72px); font-family:var(--display); font-size:clamp(1.3rem, 2.4vw, 2rem); text-transform:uppercase; }
   .band .sep { width:.8em; height:.8em; color:var(--accent); }
-  .hero-full + .band { margin-top:0; }
+  .hero-full + .band, .hero-frame + .band { margin-top:0; }
 
   .facts { display:grid; grid-template-columns:repeat(3, 1fr); gap:24px; padding-top:clamp(40px, 5vw, 72px); }
   .fact { border-top:1px solid var(--ink); padding-top:18px; }
@@ -109,29 +173,35 @@
   section { padding:clamp(80px, 10vw, 150px) 0; }
   .label { font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; }
   h2 { font-size:clamp(2.2rem, 5vw, 4.4rem); line-height:0.92; max-width:18ch; }
+  h3 { text-wrap:balance; }
   .sec-head { display:flex; justify-content:space-between; align-items:end; gap:32px; flex-wrap:wrap; }
   .sec-head p { color:var(--muted); max-width:38ch; }
+  .display3 { font-family:var(--display); font-weight:700; letter-spacing:-.01em; text-transform:uppercase; }
 
+  /* Services: rows */
   .rows { margin-top:clamp(36px, 5vw, 72px); border-bottom:1px solid var(--line); }
   .row { position:relative; isolation:isolate; display:grid; grid-template-columns:80px 1fr 1.1fr 40px; gap:24px; align-items:baseline; padding:30px 0; border-top:1px solid var(--line); transition:padding .4s var(--ease); }
   .row::before { content:''; position:absolute; inset:0; z-index:-1; background:var(--tint); transform:scaleY(0); transform-origin:bottom; transition:transform .45s var(--ease); }
   .row:hover { padding-inline:16px; } .row:hover::before { transform:none; }
   .row .n { font-size:14px; font-weight:600; color:var(--muted); font-variant-numeric:tabular-nums; }
-  .row h3 { font-family:var(--display); font-weight:700; font-size:clamp(1.4rem, 2.3vw, 2rem); letter-spacing:-.01em; line-height:1.1; text-transform:uppercase; }
+  .row h3, .b h3, .nb h3, .zz h3, .sl h3 { font-family:var(--display); font-weight:700; letter-spacing:-.01em; line-height:1.1; text-transform:uppercase; }
+  .row h3 { font-size:clamp(1.4rem, 2.3vw, 2rem); }
   .row p { color:var(--muted); max-width:46ch; }
   .row-arrow { width:22px; height:22px; color:var(--accent); align-self:center; transition:transform .4s var(--ease); }
   .row:hover .row-arrow { transform:rotate(45deg); }
 
+  /* tiles */
   .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:16px; margin-top:clamp(36px, 5vw, 72px); }
   .tile { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:28px; min-height:260px; display:flex; flex-direction:column; }
   .tile:hover { box-shadow:0 24px 50px rgba(0,0,0,.45); }
   .tile-top { display:flex; justify-content:space-between; align-items:start; margin-bottom:auto; }
-  .t-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:12px; background:var(--tint); color:var(--accent); }
+  .t-icon { display:grid; place-items:center; width:52px; height:52px; border-radius:12px; background:var(--tint); color:var(--accent); flex-shrink:0; }
   .t-icon .mk { width:26px; height:26px; }
-  .tile .n { font-size:13px; font-weight:600; color:var(--muted); }
-  .tile h3 { font-size:1.3rem; letter-spacing:-.015em; line-height:1.2; margin:40px 0 10px; }
-  .tile p { color:var(--muted); font-size:15.5px; }
+  .tile .n, .sc .n { font-size:13px; font-weight:600; color:var(--muted); }
+  .tile h3, .sc h3 { font-size:1.3rem; letter-spacing:-.015em; line-height:1.2; margin:40px 0 10px; }
+  .tile p, .sc p { color:var(--muted); font-size:15.5px; }
 
+  /* bento */
   .bento { display:grid; grid-template-columns:1.2fr 1fr 1fr; grid-template-rows:auto auto; gap:16px; margin-top:clamp(36px, 5vw, 72px); }
   .b { border-radius:var(--r); padding:clamp(24px, 3vw, 36px); background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; min-height:230px; }
   .b1 { grid-row:span 2; background:var(--accent); color:var(--on-accent); border-color:transparent; justify-content:space-between; }
@@ -139,15 +209,69 @@
   .b4 { grid-column:span 2; background:var(--tint); }
   .b-icon .mk { width:clamp(64px, 8vw, 110px); height:auto; aspect-ratio:1; stroke-width:1.1; }
   .b .n { font-size:13px; font-weight:600; color:var(--muted); margin-bottom:auto; }
-  .b h3 { font-family:var(--display); font-weight:700; font-size:clamp(1.4rem, 2.2vw, 2rem); letter-spacing:-.01em; line-height:1.08; margin:28px 0 10px; text-transform:uppercase; }
+  .b h3 { font-size:clamp(1.4rem, 2.2vw, 2rem); margin:28px 0 10px; }
   .b p { color:var(--muted); max-width:42ch; }
 
+  /* sticky: heading pinned while the cards scroll past */
+  .sticky-wrap { display:grid; grid-template-columns:.85fr 1.15fr; gap:clamp(32px, 6vw, 96px); align-items:start; }
+  .sticky-side { position:sticky; top:110px; }
+  .side-p { color:var(--muted); max-width:36ch; margin:22px 0 30px; }
+  .sticky-list { display:grid; gap:16px; }
+  .sl { padding:clamp(24px, 3vw, 40px); border-radius:var(--r); background:var(--surface); border:1px solid var(--line); }
+  .sl-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:48px; }
+  .sl-n { font-family:var(--display); font-size:3rem; line-height:1; color:var(--accent); }
+  .sl h3 { font-size:clamp(1.5rem, 2.4vw, 2.2rem); margin-bottom:10px; }
+  .sl p { color:var(--muted); max-width:48ch; }
+
+  /* numbers: oversized outline numerals */
+  .numbers { display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(32px, 5vw, 80px); margin-top:clamp(36px, 5vw, 72px); }
+  .nb { display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:start; padding:36px 0; border-top:1px solid var(--line); }
+  .nb-n { font-family:var(--display); font-weight:700; font-size:clamp(4rem, 8vw, 7rem); line-height:.8; color:transparent; -webkit-text-stroke:1.5px var(--accent); }
+  .nb h3 { font-size:clamp(1.35rem, 2vw, 1.8rem); margin:6px 0 10px; }
+  .nb p { color:var(--muted); }
+
+  /* scroller: horizontal snap cards */
+  .scroller { display:grid; grid-auto-flow:column; grid-auto-columns:min(360px, 82vw); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 4px 20px; margin-top:clamp(36px, 5vw, 64px); scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
+  .sc { scroll-snap-align:start; min-height:340px; padding:28px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; }
+  .sc .n { margin-top:auto; }
+  .sc h3 { margin:10px 0 8px; }
+  .sc.first { background:var(--accent); color:var(--on-accent); border-color:transparent; }
+  .sc.first p, .sc.first .n { color:color-mix(in srgb, var(--on-accent) 78%, var(--accent)); }
+  .sc.first .t-icon { background:color-mix(in srgb, var(--on-accent) 16%, var(--accent)); color:var(--on-accent); }
+  .sc.end { background:var(--tint); justify-content:space-between; }
+  .sc.end h3 { font-family:var(--display); font-size:2rem; margin:0; }
+  .scroll-hint { display:flex; align-items:center; gap:8px; color:var(--muted); font-size:14px; }
+  .scroll-hint .mk { width:16px; }
+
+  /* zigzag */
+  .zigzag { display:grid; gap:16px; margin-top:clamp(36px, 5vw, 72px); }
+  .zz { display:grid; grid-template-columns:1fr 1fr; border-radius:var(--r); overflow:hidden; border:1px solid var(--line); background:var(--surface); min-height:260px; }
+  .zz:nth-child(even) .zz-art { order:2; }
+  .zz-art { position:relative; display:grid; place-items:center; background:var(--tint); color:var(--accent); }
+  .zz:nth-child(odd) .zz-art { background:var(--accent); color:var(--on-accent); }
+  .zz-art .mk { width:clamp(72px, 9vw, 120px); height:auto; aspect-ratio:1; stroke-width:1; }
+  .zz-n { position:absolute; left:24px; top:20px; font-weight:700; font-size:14px; }
+  .zz-text { padding:clamp(28px, 4vw, 56px); align-self:center; }
+  .zz h3 { font-size:clamp(1.6rem, 2.6vw, 2.4rem); margin-bottom:12px; }
+  .zz p { color:var(--muted); max-width:44ch; }
+
+  /* About: list | statement | grid */
   .about { display:grid; grid-template-columns:1fr 1fr; gap:clamp(40px, 7vw, 112px); align-items:start; }
   .about .big { font-size:clamp(1.12rem, 1.6vw, 1.35rem); line-height:1.5; margin-top:26px; max-width:42ch; color:var(--muted); }
   .why { list-style:none; padding:0; display:grid; gap:12px; }
   .why li { display:flex; gap:16px; align-items:center; padding:20px 22px; border-radius:min(var(--r), 20px); background:var(--surface); border:1px solid var(--line); font-size:1.08rem; font-weight:600; letter-spacing:-.01em; }
   .why .ck { display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--accent); color:var(--on-accent); flex-shrink:0; }
   .why .ck .mk { width:18px; height:18px; stroke-width:2.4; }
+  .statement { text-align:center; }
+  .state { font-size:clamp(1.8rem, 3.8vw, 3.4rem); line-height:1.15; max-width:24ch; margin:0 auto; text-wrap:balance; text-transform:none; }
+  .why-row { list-style:none; padding:0; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:clamp(40px, 5vw, 72px); text-align:left; }
+  .why-row li { display:flex; flex-direction:column; gap:14px; padding-top:18px; border-top:2px solid var(--accent); font-weight:600; }
+  .why-row .mk { color:var(--accent); width:24px; height:24px; }
+  .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .wg { aspect-ratio:1.15; padding:24px; border-radius:var(--r); background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; justify-content:space-between; }
+  .wg:nth-child(1), .wg:nth-child(4) { background:var(--tint); }
+  .wg span { font-family:var(--display); font-size:2.4rem; line-height:1; color:var(--accent); }
+  .wg b { font-size:1.12rem; line-height:1.3; }
 
   .gallery { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; margin-top:clamp(36px, 5vw, 64px); }
   .gallery img { width:100%; height:100%; object-fit:cover; border-radius:min(var(--r), 20px); aspect-ratio:1; }
@@ -185,12 +309,24 @@
   .review-band p { color:var(--muted); max-width:46ch; margin:18px 0 28px; }
   .review-band img { border-radius:14px; background:#fff; padding:10px; }
 
-  .cta { position:relative; overflow:hidden; isolation:isolate; background:var(--accent); color:var(--on-accent); padding:clamp(96px, 13vw, 190px) 0; }
+  /* Call to action: block | dark | card */
+  .cta { position:relative; overflow:hidden; isolation:isolate; padding:clamp(96px, 13vw, 190px) 0; }
   .cta h2 { font-size:clamp(2.8rem, 8vw, 6.4rem); line-height:0.92; max-width:14ch; margin-bottom:clamp(28px, 4vw, 44px); }
-  .cta .btn { background:var(--on-accent); color:var(--accent); }
-  .cta .btn.ghost { background:transparent; color:var(--on-accent); border-color:color-mix(in srgb, var(--on-accent) 45%, var(--accent)); }
+  .cta-block { background:var(--accent); color:var(--on-accent); }
+  .cta-block .btn { background:var(--on-accent); color:var(--accent); }
+  .cta-block .btn.ghost { background:transparent; color:var(--on-accent); border-color:color-mix(in srgb, var(--on-accent) 45%, var(--accent)); }
   .cta-mark { position:absolute; z-index:-1; right:-4%; bottom:-18%; width:min(46vw, 560px); color:color-mix(in srgb, var(--on-accent) 14%, var(--accent)); pointer-events:none; }
   .cta-mark .mk { width:100%; height:auto; aspect-ratio:1; stroke-width:.8; }
+  .cta-dark { background:var(--ink); color:var(--bg); padding-bottom:0; }
+  .cta-dark .label { color:color-mix(in srgb, var(--bg) 62%, var(--ink)); }
+  .cta-dark .btn.ghost { color:var(--bg); border-color:color-mix(in srgb, var(--bg) 35%, var(--ink)); }
+  .cta-name { font-family:var(--display); font-weight:700; font-size:clamp(3rem, 13vw, 14rem); line-height:.8; letter-spacing:-.04em; white-space:nowrap; color:transparent; -webkit-text-stroke:1px color-mix(in srgb, var(--bg) 30%, var(--ink)); margin-top:clamp(48px, 7vw, 100px); transform:translateY(12%); padding-left:20px; text-transform:uppercase; }
+  .cta-wrap { padding-top:0; }
+  .cta-card { display:grid; grid-template-columns:1.3fr .7fr; gap:clamp(28px, 5vw, 72px); align-items:end; padding:clamp(32px, 6vw, 88px); border-radius:calc(var(--r) + 8px); background:var(--tint); }
+  .cta-card h2 { font-size:clamp(2.4rem, 6vw, 5rem); margin-bottom:32px; }
+  .cta-info { list-style:none; padding:0; display:grid; gap:14px; }
+  .cta-info li { display:flex; gap:12px; align-items:flex-start; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); }
+  .cta-info .i { color:var(--accent); margin-top:3px; }
 
   footer.site { padding:36px 0 110px; color:var(--muted); font-size:14px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; }
   .dock { position:fixed; left:12px; right:12px; bottom:12px; z-index:30; display:none; gap:8px; padding:6px; border-radius:999px; background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid var(--line); box-shadow:0 10px 30px rgba(0,0,0,.18); }
@@ -301,21 +437,35 @@
 
   @media (max-width:900px) {
     .links { display:none; }
-    nav .btn { display:none; }
-    .split, .hero-foot, .about, .visit, .faq { grid-template-columns:1fr; }
-    .split-media { order:-1; }
+    nav .btn, .nav-end { display:none; }
+    header.nav-center nav { display:flex; }
+    .split, .rev .split, .hero-foot, .about, .visit, .faq, .mosaic, .frame, .poster-foot, .sticky-wrap, .cta-card, .numbers { grid-template-columns:1fr; }
+    .split-media, .rev .split-media { order:-1; }
     .media.tall { aspect-ratio:5/4; }
     .media.wide { aspect-ratio:4/3; }
-    .badge { left:12px; top:12px; padding:12px 16px; }
+    .badge, .rev .badge { left:12px; right:auto; top:12px; padding:12px 16px; }
     .badge b { font-size:1.5rem; }
-    .ed-media .badge { right:12px; top:12px; }
+    .ed-media .badge, .poster-media .badge { right:12px; left:auto; top:12px; }
+    .frame-media .badge { left:12px; top:12px; }
     .hero-full { min-height:88vh; }
+    .cards3 { grid-template-columns:1fr 1fr; }
+    .cards3 .c3-main { grid-column:span 2; order:-1; }
+    .cards3 .side { aspect-ratio:1; }
+    .mo-grid { height:380px; grid-template-columns:1.3fr 1fr; }
+    .mo-c > span:last-child { display:none; }
+    .frame { min-height:0; }
+    .frame-media { min-height:340px; order:-1; }
     .facts { grid-template-columns:repeat(2, 1fr); gap:28px 20px; }
     .row { grid-template-columns:36px 1fr; gap:6px 14px; padding:24px 0; }
     .row p { grid-column:2; }
     .row-arrow { display:none; }
     .bento { grid-template-columns:1fr; }
     .b1, .b4 { grid-row:auto; grid-column:auto; }
+    .sticky-side { position:static; }
+    .zz { grid-template-columns:1fr; }
+    .zz-art { min-height:180px; }
+    .zz:nth-child(even) .zz-art { order:0; }
+    .why-row { grid-template-columns:1fr 1fr; }
     .gallery { grid-template-columns:repeat(2, 1fr); }
     .gallery img:nth-child(n) { grid-column:span 1; grid-row:auto; aspect-ratio:1; }
     .gallery img:nth-child(1) { grid-column:span 2; aspect-ratio:16/10; }
@@ -329,43 +479,27 @@
 <body>
 <div class="progress" aria-hidden="true"></div>
 <div style="background:var(--ink);color:var(--bg);font-size:.88rem;text-align:center;padding:9px 16px">Free sample website for Speedy Auto Ostermalm, made by SiteSetu. Not the official website. <a href="https://sitesetu.pages.dev/" target="_blank" rel="noopener" style="font-weight:600;margin-left:6px">Get it live</a></div>
-<header class="site"><div class="wrap"><nav aria-label="Main">
-  <a class="brand" href="#top"><span class="logo"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Speedy Auto Ostermalm</span></a>
-  <div class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#visit">Visit</a></div>
-  <a class="btn" href="https://wa.me/914686626065" target="_blank" rel="noopener">Book a service</a>
-</nav></div></header>
+<header class="site nav-pill"><div class="wrap"><nav aria-label="Main"><a class="brand" href="#top"><span class="logo"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Speedy Auto Ostermalm</span></a><div class="links"><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#visit">Visit</a></div><a class="btn" href="https://wa.me/914686626065" target="_blank" rel="noopener">Book a service</a></nav></div></header>
 
 <main id="top">
-  <section class="hero hero-full">
-    <div class="media full"><div class="art art-stripes"><div class="stripe-band"></div><div class="art-mark"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></div><div class="art-name" aria-hidden="true">Speedy Auto Ostermalm</div></div><img class="parallax photo" src="https://speedybilservice.se/wp-content/uploads/2023/04/SPEEDY_FB-Share-logo.png" alt="Speedy Auto Ostermalm" fetchpriority="high" width="1200" height="1500" onerror="this.remove()"></div>
-    <div class="shade"></div>
-    <div class="wrap hero-in">
-      <p class="eyebrow fade-up" style="--d:0s"><span class="dot"></span>Auto workshop in Stockholm</p>
-      <h1 class="words"><span class="w"><span style="--i:0">Honest</span></span> <span class="w"><span style="--i:1">repairs.</span></span> <span class="w"><span style="--i:2">Fast</span></span> <span class="w"><span style="--i:3">turnaround.</span></span></h1>
-      <p class="lede fade-up" style="--d:.45s">Servicing, diagnostics and repairs in Stockholm, with a clear quote before any work starts.</p>
-      <div class="fade-up" style="--d:.55s"><div class="actions">
+  <section class="hero hero-center"><div class="wrap center"><p class="eyebrow fade-up" style="--d:0s"><span class="dot"></span>Auto workshop in Stockholm</p><h1 class="words"><span class="w"><span style="--i:0">Honest</span></span> <span class="w"><span style="--i:1">repairs.</span></span> <span class="w"><span style="--i:2">Fast</span></span> <span class="w"><span style="--i:3">turnaround.</span></span></h1><p class="lede fade-up" style="--d:.45s">Servicing, diagnostics and repairs in Stockholm, with a clear quote before any work starts.</p><div class="fade-up" style="--d:.55s"><div class="actions center">
           <a class="btn magnet" href="https://wa.me/914686626065" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>Book a service</a>
           <a class="btn ghost" href="tel:+4686626065"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg>Call +46 8 662 60 65</a>
-        </div></div>
-    </div>
-  </section>
+        </div></div></div>
+    <div class="wrap cards3 fade-up" style="--d:.35s"><div class="mini side accent"><span class="stars" aria-hidden="true">★★★★★</span><b>4.7</b><span>330 Google reviews</span></div><div class="c3-main"><div class="media card"><div class="art art-stripes"><div class="stripe-band"></div><div class="art-mark"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></div><div class="art-name" aria-hidden="true">Speedy Auto Ostermalm</div></div><img class="parallax photo" src="https://speedybilservice.se/wp-content/uploads/2023/04/SPEEDY_FB-Share-logo.png" alt="Speedy Auto Ostermalm" fetchpriority="high" width="1200" height="1500" onerror="this.remove()"></div></div><div class="mini side tint"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><b>Stockholm</b><span>Quote before we touch a bolt</span></div></div></section>
   <div class="band" aria-hidden="true"><div class="marquee"><div class="marquee-track"><span>Service &amp; maintenance<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Diagnostics<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Brakes &amp; tyres<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Repairs<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Quote before we touch a bolt<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Work explained in plain words<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Quality parts, guaranteed work<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Fast booking by phone<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Service &amp; maintenance<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Diagnostics<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Brakes &amp; tyres<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Repairs<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Quote before we touch a bolt<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Work explained in plain words<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Quality parts, guaranteed work<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span><span>Fast booking by phone<svg class="sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></span></div></div></div>
   <div class="wrap facts stagger"><div class="fact"><b><span class="count" data-to="4.7">4.7</span><small>/5</small></b><span>Google rating</span></div><div class="fact"><b class="count" data-to="330">330</b><span>Google reviews</span></div><div class="fact"><b class="txt">Stockholm</b><span>Where to find us</span></div></div>
 
   <section id="services"><div class="wrap">
-    <div class="sec-head reveal"><div><p class="label">Services</p><h2>Everything your car needs</h2></div><p>Servicing, diagnostics and repairs in Stockholm, with a clear quote before any work starts.</p></div>
-    <div class="bento stagger">
-      <article class="b b1 tilt"><div class="b-icon"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></div><h3>Service &amp; maintenance</h3><p>Scheduled servicing that keeps your car reliable and your warranty intact.</p></article>
-      <article class="b b2 tilt"><span class="n">02</span><h3>Diagnostics</h3><p>Warning light on? We find the real cause before we replace anything.</p></article>
-      <article class="b b3 tilt"><span class="n">03</span><h3>Brakes &amp; tyres</h3><p>Inspection, replacement and balancing, done while you wait where possible.</p></article>
-      <article class="b b4 tilt"><span class="n">04</span><h3>Repairs</h3><p>From small fixes to major work, quoted upfront and finished on time.</p></article>
-    </div>
+    <div class="sec-head reveal"><div><p class="label">Services</p><h2>Everything your car needs</h2></div><p>Servicing, diagnostics and repairs in Stockholm, with a clear quote before any work starts.</p></div><div class="rows">
+      <div class="row reveal" style="--d:0s"><span class="n">01</span><h3>Service &amp; maintenance</h3><p>Scheduled servicing that keeps your car reliable and your warranty intact.</p><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      <div class="row reveal" style="--d:0.06s"><span class="n">02</span><h3>Diagnostics</h3><p>Warning light on? We find the real cause before we replace anything.</p><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      <div class="row reveal" style="--d:0.12s"><span class="n">03</span><h3>Brakes &amp; tyres</h3><p>Inspection, replacement and balancing, done while you wait where possible.</p><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      <div class="row reveal" style="--d:0.18s"><span class="n">04</span><h3>Repairs</h3><p>From small fixes to major work, quoted upfront and finished on time.</p><svg class="row-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></div></div>
   </div></section>
 
-  <section id="about" style="padding-top:0"><div class="wrap about">
-    <div class="reveal"><p class="label">About</p><h2>A workshop you can trust</h2><p class="big">Speedy Auto Ostermalm keeps cars in Stockholm on the road with straight talk and solid work. No surprises on the bill.</p></div>
-    <ul class="why stagger"><li><span class="ck"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>Quote before we touch a bolt</li><li><span class="ck"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>Work explained in plain words</li><li><span class="ck"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>Quality parts, guaranteed work</li><li><span class="ck"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>Fast booking by phone</li></ul>
-  </div></section>
+  <section id="about" style="padding-top:0"><div class="wrap statement"><p class="label reveal">About Speedy Auto Ostermalm</p><p class="state reveal">Speedy Auto Ostermalm keeps cars in Stockholm on the road with straight talk and solid work. No surprises on the bill.</p>
+    <ul class="why-row stagger"><li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>Quote before we touch a bolt</span></li><li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>Work explained in plain words</span></li><li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>Quality parts, guaranteed work</span></li><li><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg><span>Fast booking by phone</span></li></ul></div></section>
 
   
 
@@ -430,13 +564,10 @@
     <img src="https://api.qrserver.com/v1/create-qr-code/?size=168x168&margin=0&data=https%3A%2F%2Fwww.google.com%2Fmaps%2Fplace%2FSpeedy%2BAuto%2BOstermalm%2Fdata%3D!4m7!3m6!1s0x465f9d4ecd0b3b17%3A0x54248a531e844076!8m2!3d59.34049!4d18.0943518!16s%252Fg%252F1thf75mh!19sChIJFzsLzU6dX0YRdkCEHlOKJFQ%3Fauthuser%3D0%26hl%3Den%26g_ep%3DEgoyMDI2MTIwMS4wIJJjKgBIAVAD%26rclk%3D1" width="168" height="168" loading="lazy" alt="QR code: review Speedy Auto Ostermalm on Google">
   </div></div></section>
 
-  <section class="cta"><div class="cta-mark" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></div><div class="wrap reveal">
-    <h2>Get back on the road</h2>
-    <div class="actions">
+  <section class="cta cta-block"><div class="cta-mark" aria-hidden="true"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5V13l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3.5zM3 16.5V19h3v-2.5M18 16.5V19h3v-2.5M3 13h18"/><circle cx="7" cy="14.6" r=".6"/><circle cx="17" cy="14.6" r=".6"/></svg></div><div class="wrap reveal"><h2>Get back on the road</h2><div class="actions">
       <a class="btn magnet" href="https://wa.me/914686626065" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"/></svg>Book a service</a>
       <a class="btn ghost" href="tel:+4686626065"><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg>Call now</a>
-    </div>
-  </div></section>
+    </div></div></section>
 </main>
 
 <div class="wrap"><footer class="site"><span>© 2026 Speedy Auto Ostermalm</span><span>Stockholm</span></footer></div>
